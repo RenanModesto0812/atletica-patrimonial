@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeria · Atlética Patrimonial</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+    <style>
+      .lb[hidden]{display:none}
+      .lb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:1rem}
+      .lb__img{max-width:min(96vw,56rem);max-height:85vh;object-fit:contain;border:1px solid var(--borda)}
+      .lb__close{position:absolute;top:1rem;right:1rem}
+      .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:1rem}
+      .gal-grid button{padding:0;border:1px solid var(--borda);background:var(--chumbo);cursor:pointer;overflow:hidden}
+      .gal-grid img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .3s}
+      .gal-grid button:hover img{transform:scale(1.04)}
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html"><img src="/img/logo.jpeg" alt="" width="46" height="46" /><span class="brand__text"><span class="brand__name">Patrimonial</span><span class="brand__sub">Contábeis · UFMT</span></span></a>
+        <div class="header-actions">
+          <a class="cart-btn" href="./loja.html">Loja</a>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span class="nav-toggle__bars"></span></button>
+        </div>
+        <nav class="nav" id="menu-principal" data-nav aria-label="Principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="./index.html">Home</a></li>
+            <li><a class="nav__link" href="./galeria.html">Galeria</a></li>
+            <li><a class="nav__link" href="./eventos.html">Eventos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <header class="page-hero">
+        <div class="wrap">
+          <p class="section__eyebrow">Arquivo visual</p>
+          <h1>Galeria</h1>
+          <p>Brasão, banner e registros oficiais da atlética. Clique para ampliar (Esc fecha).</p>
+        </div>
+      </header>
+      <section class="section">
+        <div class="wrap gal-grid" data-gal></div>
+      </section>
+    </main>
+    <div class="lb" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+      <button type="button" class="btn btn--ghost lb__close" data-lb-close>Fechar</button>
+      <img class="lb__img" data-lb-img alt="" />
+    </div>
+    <footer class="site-footer"><div class="wrap footer-bottom" style="border:0;margin:0;padding-top:0"><a href="./index.html">Home</a></div></footer>
+    <script type="module" src="/src/ts/main.ts"></script>
+    <script type="module">
+      import { fetchJson } from "/src/ts/lib/fetch-data.ts";
+      const { events } = await fetchJson("/data/events.json");
+      const imgs = [
+        { src: "/img/logo.jpeg", alt: "Brasão circular da Atlética Patrimonial" },
+        { src: "/img/banner.png", alt: "Banner oficial PATRIMONIAL UFMT com dragão" },
+        ...events.flatMap((e) => e.galeria.map((src, i) => ({ src, alt: `${e.titulo} — foto ${i + 1}` }))),
+      ];
+      const unique = [...new Map(imgs.map((i) => [i.src + i.alt, i])).values()];
+      const gal = document.querySelector("[data-gal]");
+      const lb = document.querySelector("[data-lightbox]");
+      const lbImg = document.querySelector("[data-lb-img]");
+      const open = (src, alt) => {
+        lbImg.src = src; lbImg.alt = alt; lb.hidden = false;
+        document.body.style.overflow = "hidden";
+        document.querySelector("[data-lb-close]").focus();
+      };
+      const close = () => { lb.hidden = true; document.body.style.overflow = ""; };
+      gal.innerHTML = unique.map((i, idx) => `
+        <button type="button" data-i="${idx}" aria-label="Ampliar: ${i.alt}">
+          <img src="${i.src}" alt="${i.alt}" loading="lazy" />
+        </button>`).join("");
+      gal.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+        const i = unique[Number(b.dataset.i)]; open(i.src, i.alt);
+      }));
+      document.querySelector("[data-lb-close]").addEventListener("click", close);
+      lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+/* Formulários — contorno limpo, contraste AA sobre abismo */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.campo__label {
+  font-family: var(--fonte-impacto);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.campo__hint {
+  font-size: var(--fs-pequeno);
+  color: var(--cor-texto-muted);
+}
+
+.campo__controle {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.85rem;
+  color: var(--branco-osso);
+  background-color: var(--chumbo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-0);
+  transition:
+    border-color var(--dur-rapida) var(--ease-out),
+    box-shadow var(--dur-rapida) var(--ease-out);
+}
+
+.campo__controle::placeholder {
+  color: var(--cor-texto-muted);
+}
+
+.campo__controle:hover {
+  border-color: color-mix(in srgb, var(--branco-osso) 28%, transparent);
+}
+
+.campo__controle:focus-visible {
+  border-color: var(--vermelho-brasa);
+  box-shadow: 0 0 0 1px var(--vermelho-brasa);
+  outline: none;
+}
+
+textarea.campo__controle {
+  min-height: 8rem;
+  resize: vertical;
+  line-height: var(--lh-corpo);
+}
+
+select.campo__controle {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23F2EFE9' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.25rem;
+}
+
+.campo--erro .campo__controle {
+  border-color: var(--vermelho-brasa);
+}
+
+.campo__erro {
+  font-size: var(--fs-pequeno);
+  color: var(--vermelho-brasa);
+}

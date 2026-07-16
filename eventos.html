@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eventos · Atlética Patrimonial</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html">
+          <img src="/img/logo.jpeg" alt="" width="46" height="46" />
+          <span class="brand__text"><span class="brand__name">Patrimonial</span><span class="brand__sub">Contábeis · UFMT</span></span>
+        </a>
+        <div class="header-actions">
+          <a class="cart-btn" href="./loja.html">Loja</a>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span class="nav-toggle__bars"></span></button>
+        </div>
+        <nav class="nav" id="menu-principal" data-nav aria-label="Principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="./index.html">Home</a></li>
+            <li><a class="nav__link" href="./sobre.html">Sobre</a></li>
+            <li><a class="nav__link" href="./eventos.html">Eventos</a></li>
+            <li><a class="nav__link" href="./loja.html">Loja</a></li>
+            <li><a class="nav__link" href="./associados.html">Associados</a></li>
+            <li><a class="nav__link" href="./diretoria.html">Diretoria</a></li>
+            <li><a class="nav__link" href="./galeria.html">Galeria</a></li>
+            <li><a class="nav__link" href="./contato.html">Contato</a></li>
+            <li><a class="btn btn--primary btn--sm nav__cta" href="./loja.html">Vestir o dragão</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <header class="page-hero">
+        <div class="wrap">
+          <p class="section__eyebrow">Calendário</p>
+          <h1>Eventos</h1>
+          <p>Próximos e realizados — copas, treinos e integração da Contábeis.</p>
+        </div>
+      </header>
+      <section class="section">
+        <div class="wrap">
+          <div class="section__head">
+            <h2 class="section__title" style="font-size:1.4rem">Agenda</h2>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+              <button type="button" class="btn btn--sm btn--primary" data-filter="todos">Todos</button>
+              <button type="button" class="btn btn--sm btn--ghost" data-filter="proximo">Próximos</button>
+              <button type="button" class="btn btn--sm btn--ghost" data-filter="realizado">Realizados</button>
+            </div>
+          </div>
+          <div class="grid-cards" data-events-all><p class="state-msg">Carregando…</p></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-bottom" style="border:0;margin:0;padding-top:0"><span>© 2026 Atlética Patrimonial</span><a href="./index.html">Home</a></div></footer>
+    <script type="module" src="/src/ts/main.ts"></script>
+    <script type="module">
+      import { fetchJson } from "/src/ts/lib/fetch-data.ts";
+      import { formatDateBR } from "/src/ts/lib/format.ts";
+      const root = document.querySelector("[data-events-all]");
+      const { events } = await fetchJson("/data/events.json");
+      let filter = "todos";
+      const paint = () => {
+        const list = events.filter((e) => filter === "todos" || e.status === filter);
+        root.innerHTML = list.map((e) => `
+          <article class="card">
+            <a class="card__media" href="./evento.html?id=${encodeURIComponent(e.slug)}">
+              <img src="${e.imagem}" alt="" loading="lazy" />
+              <span class="card__badge">${e.tipo}</span>
+            </a>
+            <div class="card__body">
+              <span class="card__meta">${formatDateBR(e.data)} · ${e.hora}</span>
+              <h3 class="card__title">${e.titulo}</h3>
+              <p class="card__text">${e.local}</p>
+              <div class="card__foot">
+                <span class="muted">${e.status === "proximo" ? "Próximo" : "Realizado"}</span>
+                <a class="btn btn--sm btn--primary" href="./evento.html?id=${encodeURIComponent(e.slug)}">Abrir</a>
+              </div>
+            </div>
+          </article>`).join("");
+      };
+      paint();
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filter = btn.getAttribute("data-filter");
+          document.querySelectorAll("[data-filter]").forEach((b) => {
+            b.classList.toggle("btn--primary", b === btn);
+            b.classList.toggle("btn--ghost", b !== btn);
+          });
+          paint();
+        });
+      });
+    </script>
+  </body>
+</html>

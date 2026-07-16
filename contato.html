@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contato · Atlética Patrimonial</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html"><img src="/img/logo.jpeg" alt="" width="46" height="46" /><span class="brand__text"><span class="brand__name">Patrimonial</span><span class="brand__sub">Contábeis · UFMT</span></span></a>
+        <div class="header-actions">
+          <a class="cart-btn" href="./loja.html">Loja</a>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span class="nav-toggle__bars"></span></button>
+        </div>
+        <nav class="nav" id="menu-principal" data-nav aria-label="Principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="./index.html">Home</a></li>
+            <li><a class="nav__link" href="./contato.html">Contato</a></li>
+            <li><a class="nav__link" href="./loja.html">Loja</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <header class="page-hero">
+        <div class="wrap">
+          <p class="section__eyebrow">Fale com o dragão</p>
+          <h1>Contato</h1>
+          <p>WhatsApp, Instagram e formulário para a diretoria.</p>
+        </div>
+      </header>
+      <section class="section">
+        <div class="wrap" style="display:grid;gap:2rem;max-width:40rem">
+          <div style="display:flex;flex-wrap:wrap;gap:.75rem">
+            <a class="btn btn--primary" data-wa href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn--ghost" data-ig href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+          <form data-contact class="stack" style="display:grid;gap:1rem">
+            <div>
+              <label for="c-nome" style="font-family:var(--fonte-impacto);letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;display:block;margin-bottom:.35rem">Nome</label>
+              <input id="c-nome" name="nome" required autocomplete="name" style="width:100%;min-height:2.75rem;padding:.65rem;background:var(--chumbo);border:1px solid var(--borda);color:var(--branco-osso)" />
+            </div>
+            <div>
+              <label for="c-email" style="font-family:var(--fonte-impacto);letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;display:block;margin-bottom:.35rem">E-mail</label>
+              <input id="c-email" name="email" type="email" required autocomplete="email" style="width:100%;min-height:2.75rem;padding:.65rem;background:var(--chumbo);border:1px solid var(--borda);color:var(--branco-osso)" />
+            </div>
+            <div>
+              <label for="c-msg" style="font-family:var(--fonte-impacto);letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;display:block;margin-bottom:.35rem">Mensagem</label>
+              <textarea id="c-msg" name="mensagem" required rows="5" style="width:100%;padding:.65rem;background:var(--chumbo);border:1px solid var(--borda);color:var(--branco-osso);resize:vertical"></textarea>
+            </div>
+            <button class="btn btn--primary" type="submit">Enviar</button>
+            <p class="muted" data-form-status style="font-size:.9rem"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-bottom" style="border:0;margin:0;padding-top:0"><a href="./index.html">Home</a></div></footer>
+    <script type="module" src="/src/ts/main.ts"></script>
+    <script type="module">
+      import { fetchJson } from "/src/ts/lib/fetch-data.ts";
+      const c = await fetchJson("/data/site-config.json");
+      document.querySelector("[data-wa]").href = `https://wa.me/${c.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo site da Atlética Patrimonial.")}`;
+      document.querySelector("[data-ig]").href = c.instagram;
+      const form = document.querySelector("[data-contact]");
+      const status = document.querySelector("[data-form-status]");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const subject = encodeURIComponent(`Contato site — ${fd.get("nome")}`);
+        const body = encodeURIComponent(`Nome: ${fd.get("nome")}\nE-mail: ${fd.get("email")}\n\n${fd.get("mensagem")}`);
+        // mailto real (sem backend). Formspree pode ser plugado depois em formEndpoint.
+        window.location.href = `mailto:${c.email}?subject=${subject}&body=${body}`;
+        status.textContent = "Abrindo seu app de e-mail… Se nada abrir, fale no WhatsApp ou Instagram.";
+      });
+    </script>
+  </body>
+</html>

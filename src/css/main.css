@@ -1,0 +1,10 @@
+/*
+  ATLÉTICA PATRIMONIAL — site de clube universitário
+  Paleta do brasão (abismo/sangue/dragão/brasa/osso/chumbo).
+  Tipografia: Cinzel (brasão), Bebas Neue (impacto), Source Sans 3 (corpo).
+  Layout: hero de ginásio com dragão sangrando; seções de atlética
+  (eventos, loja, ranking) — não styleguide. Assinatura: brasas no canvas
+  + glow de despertar. Anti-default: sem creme, sem neon solto, sem jornal.
+*/
+
+@import url("./site.css");

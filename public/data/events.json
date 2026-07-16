@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "id": "copa-patrimonial-2026",
+      "slug": "copa-patrimonial-2026",
+      "titulo": "Copa Patrimonial 2026",
+      "tipo": "Competição",
+      "status": "proximo",
+      "data": "2026-08-22",
+      "hora": "14:00",
+      "local": "Quadras poliesportivas — Campus UFMT Cuiabá",
+      "descricao": "Torneio interno e amistoso da Contábeis: futsal, vôlei e basquete. Inscrições por time com a diretoria esportiva. Premiação e camisa de jogo da temporada em jogo.",
+      "imagem": "/img/banner.png",
+      "galeria": ["/img/banner.png", "/img/logo.jpeg"],
+      "destaque": true
+    },
+    {
+      "id": "churrasco-calouros",
+      "slug": "churrasco-calouros",
+      "titulo": "Churrasco de Calouros",
+      "tipo": "Integração",
+      "status": "proximo",
+      "data": "2026-08-05",
+      "hora": "18:30",
+      "local": "Espaço a confirmar · Cuiabá",
+      "descricao": "Recepção da nova turma de Contábeis. Dragão na churrasqueira, música e apresentação da diretoria. Associados com camisa da atlética têm prioridade na fila.",
+      "imagem": "/img/logo.jpeg",
+      "galeria": ["/img/logo.jpeg"],
+      "destaque": true
+    },
+    {
+      "id": "treino-aberto-julho",
+      "slug": "treino-aberto-julho",
+      "titulo": "Treino Aberto — Futsal",
+      "tipo": "Treino",
+      "status": "realizado",
+      "data": "2026-07-10",
+      "hora": "19:00",
+      "local": "Quadra coberta — UFMT",
+      "descricao": "Primeiro treino aberto do semestre. Mais de 30 atletas em campo, elenco montado para a temporada e fotos oficiais com o brasão.",
+      "imagem": "/img/banner.png",
+      "galeria": ["/img/banner.png", "/img/logo.jpeg"],
+      "destaque": false
+    }
+  ]
+}

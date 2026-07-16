@@ -1,0 +1,130 @@
+{
+  "staff": [
+    {
+      "id": "yevanjunior",
+      "nome": "Yevan Junior",
+      "gestao": "Presidência",
+      "instagram": "https://instagram.com/yevanjunior",
+      "instagramHandle": "@yevanjunior",
+      "foto": "/img/gestao/yevanjunior.jpg",
+      "ordem": 1
+    },
+    {
+      "id": "toki_yn",
+      "nome": "Toki",
+      "gestao": "Presidência",
+      "instagram": "https://instagram.com/toki_yn",
+      "instagramHandle": "@toki_yn",
+      "foto": "/img/gestao/toki_yn.jpg",
+      "ordem": 2
+    },
+    {
+      "id": "driguexrafa",
+      "nome": "Rafa",
+      "gestao": "Secretaria",
+      "instagram": "https://instagram.com/driguexrafa",
+      "instagramHandle": "@driguexrafa",
+      "foto": "/img/gestao/driguexrafa.jpg",
+      "ordem": 3
+    },
+    {
+      "id": "higorcorrea1",
+      "nome": "Higor Correia",
+      "gestao": "Secretaria",
+      "instagram": "https://instagram.com/higorcorrea1",
+      "instagramHandle": "@higorcorrea1",
+      "foto": "/img/gestao/higorcorrea1.jpg",
+      "ordem": 4
+    },
+    {
+      "id": "samara_mtt",
+      "nome": "Samara",
+      "gestao": "Tesouraria",
+      "instagram": "https://instagram.com/samara.mtt_",
+      "instagramHandle": "@samara.mtt_",
+      "foto": "/img/gestao/samara_mtt.jpg",
+      "ordem": 5
+    },
+    {
+      "id": "andre_marcos47",
+      "nome": "André Marcos",
+      "gestao": "Tesouraria",
+      "instagram": "https://instagram.com/andre_marcos47",
+      "instagramHandle": "@andre_marcos47",
+      "foto": "/img/gestao/andre_marcos47.jpg",
+      "ordem": 6
+    },
+    {
+      "id": "rhayssaamorim",
+      "nome": "Rhayssa Amorim",
+      "gestao": "Esportes",
+      "instagram": "https://instagram.com/rhayssaamorim__",
+      "instagramHandle": "@rhayssaamorim__",
+      "foto": "/img/gestao/rhayssaamorim.jpg",
+      "ordem": 7
+    },
+    {
+      "id": "mateus_m_5e7",
+      "nome": "Mateus",
+      "gestao": "Esportes",
+      "instagram": "https://instagram.com/mateus_m_5e7",
+      "instagramHandle": "@mateus_m_5e7",
+      "foto": "/img/gestao/mateus_m_5e7.jpg",
+      "ordem": 8
+    },
+    {
+      "id": "kk_lan",
+      "nome": "KK Lan",
+      "gestao": "Marketing",
+      "instagram": "https://instagram.com/kk_lan_",
+      "instagramHandle": "@kk_lan_",
+      "foto": "/img/gestao/kk_lan.jpg",
+      "ordem": 9
+    },
+    {
+      "id": "pedro_vargas",
+      "nome": "Pedro Vargas",
+      "gestao": "Marketing",
+      "instagram": "https://instagram.com/pedro.vargas_",
+      "instagramHandle": "@pedro.vargas_",
+      "foto": "/img/gestao/pedro_vargas.jpg",
+      "ordem": 10
+    },
+    {
+      "id": "lu_ohara",
+      "nome": "Lu Ohara",
+      "gestao": "Produtos",
+      "instagram": "https://instagram.com/lu.ohara",
+      "instagramHandle": "@lu.ohara",
+      "foto": "/img/gestao/lu_ohara.jpg",
+      "ordem": 11
+    },
+    {
+      "id": "leticiag_maia",
+      "nome": "Letícia Maia",
+      "gestao": "Eventos",
+      "instagram": "https://instagram.com/leticiag_maia",
+      "instagramHandle": "@leticiag_maia",
+      "foto": "/img/gestao/leticiag_maia.jpg",
+      "ordem": 12
+    },
+    {
+      "id": "soarxres",
+      "nome": "Soares",
+      "gestao": "Eventos",
+      "instagram": "https://instagram.com/_soarxres_",
+      "instagramHandle": "@_soarxres_",
+      "foto": "/img/gestao/soarxres.jpg",
+      "ordem": 13
+    },
+    {
+      "id": "t_tthayy",
+      "nome": "Thay",
+      "gestao": "Parcerias",
+      "instagram": "https://instagram.com/t.tthayy",
+      "instagramHandle": "@t.tthayy",
+      "foto": "/img/gestao/t_tthayy.jpg",
+      "ordem": 14
+    }
+  ]
+}

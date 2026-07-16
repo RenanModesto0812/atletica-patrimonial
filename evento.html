@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evento · Atlética Patrimonial</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html"><img src="/img/logo.jpeg" alt="" width="46" height="46" /><span class="brand__text"><span class="brand__name">Patrimonial</span><span class="brand__sub">Contábeis · UFMT</span></span></a>
+        <div class="header-actions">
+          <a class="cart-btn" href="./loja.html">Loja</a>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span class="nav-toggle__bars"></span></button>
+        </div>
+        <nav class="nav" id="menu-principal" data-nav aria-label="Principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="./index.html">Home</a></li>
+            <li><a class="nav__link" href="./eventos.html">Eventos</a></li>
+            <li><a class="nav__link" href="./loja.html">Loja</a></li>
+            <li><a class="nav__link" href="./contato.html">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <header class="page-hero"><div class="wrap" data-evento-hero><p class="state-msg">Carregando evento…</p></div></header>
+      <section class="section"><div class="wrap" data-evento-body style="max-width:48rem"></div></section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-bottom" style="border:0;margin:0;padding-top:0"><a href="./eventos.html">← Todos os eventos</a></div></footer>
+    <script type="module" src="/src/ts/main.ts"></script>
+    <script type="module">
+      import { fetchJson } from "/src/ts/lib/fetch-data.ts";
+      import { formatDateBR } from "/src/ts/lib/format.ts";
+      const id = new URLSearchParams(location.search).get("id");
+      const { events } = await fetchJson("/data/events.json");
+      const e = events.find((x) => x.slug === id || x.id === id) || events[0];
+      document.title = `${e.titulo} · Atlética Patrimonial`;
+      document.querySelector("[data-evento-hero]").innerHTML = `
+        <p class="section__eyebrow">${e.tipo} · ${e.status === "proximo" ? "Próximo" : "Realizado"}</p>
+        <h1>${e.titulo}</h1>
+        <p>${formatDateBR(e.data)} às ${e.hora} · ${e.local}</p>`;
+      document.querySelector("[data-evento-body]").innerHTML = `
+        <img src="${e.imagem}" alt="" style="width:100%;max-height:22rem;object-fit:cover;margin-bottom:1.5rem;border:1px solid var(--borda)" />
+        <p style="color:var(--texto-suave);font-size:1.1rem;margin-bottom:1.5rem">${e.descricao}</p>
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem">Galeria do evento</h2>
+        <div class="grid-cards">${e.galeria.map((src) => `<div class="card"><div class="card__media"><img src="${src}" alt="Foto do evento ${e.titulo}" loading="lazy" /></div></div>`).join("")}</div>
+        <p style="margin-top:2rem"><a class="btn btn--ghost" href="./eventos.html">Voltar aos eventos</a></p>`;
+    </script>
+  </body>
+</html>

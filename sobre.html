@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre · Atlética Patrimonial</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html">
+          <img src="/img/logo.jpeg" alt="" width="46" height="46" />
+          <span class="brand__text">
+            <span class="brand__name">Patrimonial</span>
+            <span class="brand__sub">Contábeis · UFMT</span>
+          </span>
+        </a>
+        <div class="header-actions">
+          <a class="cart-btn" href="./loja.html" aria-label="Loja">Loja</a>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+            <span class="nav-toggle__bars" aria-hidden="true"></span>
+          </button>
+        </div>
+        <nav class="nav" id="menu-principal" data-nav aria-label="Principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="./index.html">Home</a></li>
+            <li><a class="nav__link" href="./sobre.html">Sobre</a></li>
+            <li><a class="nav__link" href="./eventos.html">Eventos</a></li>
+            <li><a class="nav__link" href="./loja.html">Loja</a></li>
+            <li><a class="nav__link" href="./associados.html">Associados</a></li>
+            <li><a class="nav__link" href="./diretoria.html">Diretoria</a></li>
+            <li><a class="nav__link" href="./galeria.html">Galeria</a></li>
+            <li><a class="nav__link" href="./contato.html">Contato</a></li>
+            <li><a class="btn btn--primary btn--sm nav__cta" href="./loja.html">Vestir o dragão</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <header class="page-hero">
+        <div class="wrap">
+          <p class="section__eyebrow">Institucional</p>
+          <h1>Sobre a Patrimonial</h1>
+          <p>História, missão e valores do dragão da Contábeis UFMT.</p>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="wrap" style="display:grid;gap:2rem;max-width:48rem">
+          <div>
+            <h2 class="section__title" style="font-size:1.5rem;margin-bottom:1rem">História</h2>
+            <div data-historia style="color:var(--texto-suave);display:grid;gap:1rem;white-space:pre-line"></div>
+          </div>
+          <div>
+            <h2 class="section__title" style="font-size:1.5rem;margin-bottom:1rem">Missão</h2>
+            <p data-missao style="color:var(--texto-suave)"></p>
+          </div>
+          <div>
+            <h2 class="section__title" style="font-size:1.5rem;margin-bottom:1rem">Visão</h2>
+            <p data-visao style="color:var(--texto-suave)"></p>
+          </div>
+          <div>
+            <h2 class="section__title" style="font-size:1.5rem;margin-bottom:1rem">Valores</h2>
+            <div class="values" data-valores></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-bottom" style="border:0;margin:0;padding-top:0">
+        <span>© 2026 Atlética Patrimonial · Contábeis UFMT</span>
+        <a href="./index.html">Voltar à home</a>
+      </div>
+    </footer>
+    <script type="module" src="/src/ts/main.ts"></script>
+    <script type="module">
+      import { fetchJson } from "/src/ts/lib/fetch-data.ts";
+      const c = await fetchJson("/data/site-config.json");
+      document.querySelector("[data-historia]").textContent = c.historia;
+      document.querySelector("[data-missao]").textContent = c.missao;
+      document.querySelector("[data-visao]").textContent = c.visao;
+      const box = document.querySelector("[data-valores]");
+      c.valores.forEach((v) => {
+        const d = document.createElement("div");
+        d.className = "value";
+        d.innerHTML = `<strong>${v.titulo}</strong><span>${v.texto}</span>`;
+        box.append(d);
+      });
+    </script>
+  </body>
+</html>

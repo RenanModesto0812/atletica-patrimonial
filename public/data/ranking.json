@@ -1,0 +1,62 @@
+{
+  "temporada": "2026.1",
+  "atualizadoEm": "2026-07-15",
+  "regrasResumo": "Pontos por presença em treino, jogo, evento social e compra na loja oficial. A diretoria valida o extrato a cada mês.",
+  "ranking": [
+    {
+      "posicao": 1,
+      "nome": "Lucas A.",
+      "pontos": 312,
+      "extrato": [
+        { "motivo": "Jogos oficiais", "pontos": 120 },
+        { "motivo": "Treinos", "pontos": 90 },
+        { "motivo": "Eventos sociais", "pontos": 62 },
+        { "motivo": "Loja oficial", "pontos": 40 }
+      ]
+    },
+    {
+      "posicao": 2,
+      "nome": "Beatriz R.",
+      "pontos": 287,
+      "extrato": [
+        { "motivo": "Treinos", "pontos": 110 },
+        { "motivo": "Eventos sociais", "pontos": 95 },
+        { "motivo": "Jogos oficiais", "pontos": 52 },
+        { "motivo": "Loja oficial", "pontos": 30 }
+      ]
+    },
+    {
+      "posicao": 3,
+      "nome": "Pedro H.",
+      "pontos": 254,
+      "extrato": [
+        { "motivo": "Jogos oficiais", "pontos": 100 },
+        { "motivo": "Treinos", "pontos": 80 },
+        { "motivo": "Loja oficial", "pontos": 44 },
+        { "motivo": "Eventos sociais", "pontos": 30 }
+      ]
+    },
+    {
+      "posicao": 4,
+      "nome": "Camila F.",
+      "pontos": 221,
+      "extrato": [
+        { "motivo": "Eventos sociais", "pontos": 88 },
+        { "motivo": "Treinos", "pontos": 70 },
+        { "motivo": "Loja oficial", "pontos": 43 },
+        { "motivo": "Jogos oficiais", "pontos": 20 }
+      ]
+    },
+    {
+      "posicao": 5,
+      "nome": "Thiago N.",
+      "pontos": 198,
+      "extrato": [
+        { "motivo": "Treinos", "pontos": 85 },
+        { "motivo": "Jogos oficiais", "pontos": 60 },
+        { "motivo": "Eventos sociais", "pontos": 33 },
+        { "motivo": "Loja oficial", "pontos": 20 }
+      ]
+    }
+  ]
+}

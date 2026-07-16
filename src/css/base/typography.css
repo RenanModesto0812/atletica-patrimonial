@@ -1,0 +1,106 @@
+/* Tipografia base — hierarquia brasão / impacto / corpo */
+
+body {
+  font-family: var(--fonte-corpo);
+  font-size: var(--fs-corpo);
+  font-weight: 400;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tipo-brasao,
+.tipo-display {
+  font-family: var(--fonte-brasao);
+  font-weight: 700;
+  letter-spacing: var(--ls-brasao);
+  line-height: var(--lh-titulo);
+  text-transform: uppercase;
+}
+
+.tipo-impacto {
+  font-family: var(--fonte-impacto);
+  font-weight: 400;
+  letter-spacing: var(--ls-impacto);
+  line-height: var(--lh-aperto);
+  text-transform: uppercase;
+}
+
+.tipo-corpo {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  line-height: var(--lh-corpo);
+}
+
+.tipo-display {
+  font-size: var(--fs-display);
+}
+
+.tipo-h1 {
+  font-family: var(--fonte-brasao);
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  letter-spacing: var(--ls-brasao);
+  line-height: var(--lh-titulo);
+  text-transform: uppercase;
+}
+
+.tipo-h2 {
+  font-family: var(--fonte-brasao);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: var(--lh-titulo);
+  text-transform: uppercase;
+}
+
+.tipo-h3 {
+  font-family: var(--fonte-impacto);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-impacto);
+  line-height: var(--lh-aperto);
+  text-transform: uppercase;
+}
+
+.tipo-label {
+  font-family: var(--fonte-impacto);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.tipo-lead {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--cor-texto-suave);
+  max-width: 40ch;
+}
+
+.tipo-muted {
+  color: var(--cor-texto-muted);
+  font-size: var(--fs-pequeno);
+}
+
+.tipo-numero {
+  font-family: var(--fonte-impacto);
+  font-size: var(--fs-numero);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--vermelho-brasa);
+}
+
+/* Links de texto com identidade */
+a.link-texto {
+  color: var(--branco-osso);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--vermelho-dragao) 70%, transparent);
+  transition: color var(--dur-rapida) var(--ease-out),
+    text-decoration-color var(--dur-rapida) var(--ease-out);
+}
+
+a.link-texto:hover {
+  color: var(--vermelho-brasa);
+  text-decoration-color: var(--vermelho-brasa);
+}

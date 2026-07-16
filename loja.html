@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loja · Atlética Patrimonial</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html"><img src="/img/logo.jpeg" alt="" width="46" height="46" /><span class="brand__text"><span class="brand__name">Patrimonial</span><span class="brand__sub">Contábeis · UFMT</span></span></a>
+        <div class="header-actions">
+          <a class="cart-btn" href="./loja.html#carrinho" data-cart-link>Carrinho <span class="cart-btn__count" data-cart-count hidden>0</span></a>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span class="nav-toggle__bars"></span></button>
+        </div>
+        <nav class="nav" id="menu-principal" data-nav aria-label="Principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="./index.html">Home</a></li>
+            <li><a class="nav__link" href="./loja.html">Loja</a></li>
+            <li><a class="nav__link" href="./eventos.html">Eventos</a></li>
+            <li><a class="nav__link" href="./contato.html">Contato</a></li>
+            <li><a class="btn btn--primary btn--sm nav__cta" href="#carrinho">Carrinho</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <header class="page-hero">
+        <div class="wrap">
+          <p class="section__eyebrow">Merch oficial</p>
+          <h1>Loja do dragão</h1>
+          <p>Escolha o produto, monte o carrinho e finalize no WhatsApp ou Pix. A diretoria confirma o pagamento por fora do site.</p>
+        </div>
+      </header>
+      <section class="section">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="section__eyebrow">Como comprar</p>
+              <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:.5rem">
+                <span class="passo"><span class="passo__num" style="font-family:var(--fonte-impacto);color:var(--vermelho-brasa);font-size:1.4rem">01</span> <span style="font-family:var(--fonte-impacto);letter-spacing:.08em;text-transform:uppercase"> Escolha</span></span>
+                <span class="passo"><span style="font-family:var(--fonte-impacto);color:var(--vermelho-brasa);font-size:1.4rem">02</span> <span style="font-family:var(--fonte-impacto);letter-spacing:.08em;text-transform:uppercase"> Carrinho</span></span>
+                <span class="passo"><span style="font-family:var(--fonte-impacto);color:var(--vermelho-brasa);font-size:1.4rem">03</span> <span style="font-family:var(--fonte-impacto);letter-spacing:.08em;text-transform:uppercase"> WhatsApp / Pix</span></span>
+              </div>
+            </div>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap" data-cat-filters></div>
+          </div>
+          <div class="grid-cards" data-store><p class="state-msg">Carregando catálogo…</p></div>
+        </div>
+      </section>
+      <section class="section" id="carrinho" style="background:var(--chumbo)">
+        <div class="wrap" style="max-width:40rem">
+          <h2 class="section__title">Carrinho</h2>
+          <p class="section__lead" style="margin-bottom:1.25rem">Salvo neste navegador (localStorage). Não sincroniza entre celulares.</p>
+          <div data-cart-lines><p class="muted">Carrinho vazio.</p></div>
+          <p style="margin-top:1rem;font-family:var(--fonte-impacto);font-size:1.5rem;letter-spacing:.06em">Total: <span data-cart-total>R$&nbsp;0,00</span></p>
+          <form data-checkout style="display:grid;gap:1rem;margin-top:1.5rem" hidden>
+            <div>
+              <label for="nome" style="font-family:var(--fonte-impacto);letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;display:block;margin-bottom:.35rem">Nome</label>
+              <input id="nome" name="nome" required autocomplete="name" style="width:100%;min-height:2.75rem;padding:.65rem .85rem;background:var(--preto-abismo);border:1px solid var(--borda);color:var(--branco-osso)" />
+            </div>
+            <div>
+              <label for="tel" style="font-family:var(--fonte-impacto);letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;display:block;margin-bottom:.35rem">Telefone / WhatsApp</label>
+              <input id="tel" name="tel" required autocomplete="tel" style="width:100%;min-height:2.75rem;padding:.65rem .85rem;background:var(--preto-abismo);border:1px solid var(--borda);color:var(--branco-osso)" />
+            </div>
+            <button class="btn btn--primary" type="submit">Gerar WhatsApp + Pix</button>
+          </form>
+          <div data-checkout-result hidden style="margin-top:1.5rem;padding:1.25rem;border:1px solid var(--borda);background:var(--preto-abismo)"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-bottom" style="border:0;margin:0;padding-top:0"><span>© 2026 Atlética Patrimonial</span><a href="./index.html">Home</a></div></footer>
+    <script type="module" src="/src/ts/pages/loja.ts"></script>
+  </body>
+</html>

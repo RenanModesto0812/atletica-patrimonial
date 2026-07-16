@@ -1,0 +1,39 @@
+{
+  "nome": "Atlética Patrimonial",
+  "curso": "Ciências Contábeis",
+  "universidade": "UFMT",
+  "cidade": "Cuiabá",
+  "estado": "MT",
+  "slogan": "O dragão que guarda o patrimônio da Contábeis",
+  "tagline": "Fera na quadra. Rigor no balanço.",
+  "whatsapp": "5565999999999",
+  "whatsappDisplay": "(65) 99999-9999",
+  "pixKey": "patrimonial.contabeis@ufmt.br",
+  "pixTipo": "E-mail",
+  "email": "contato@patrimoniaufmt.com.br",
+  "instagram": "https://instagram.com/patrimoniaufmt",
+  "instagramHandle": "@patrimoniaufmt",
+  "formEndpoint": "https://formspree.io/f/xqplaceholder",
+  "sobreResumo": "A Atlética Patrimonial é o braço esportivo e cultural dos estudantes de Ciências Contábeis da Universidade Federal de Mato Grosso, em Cuiabá. Nascemos para disputar, reunir e deixar marca — do colete no jogo ao nome no ranking de associados.",
+  "missao": "Fortalecer a identidade da Contábeis UFMT por meio do esporte, da integração e da presença ativa na vida universitária — com organização digna de quem entende de patrimônio.",
+  "visao": "Ser referência entre as atléticas de Cuiabá: competitivos nas modalidades, solidários na torcida e impecáveis na gestão do que é nosso.",
+  "valores": [
+    {
+      "titulo": "Guarda",
+      "texto": "Como o dragão no brasão, protegemos o que construímos: o nome, o time e o patrimônio coletivo da atlética."
+    },
+    {
+      "titulo": "Disputa",
+      "texto": "Entramos para jogar. Treino, camisa e pressão no placar — sem desculpa fácil e sem abandono no meio do campeonato."
+    },
+    {
+      "titulo": "Integração",
+      "texto": "Calouro ou veterano, atleta ou torcedor: quem veste Patrimonial faz parte do mesmo cofre."
+    },
+    {
+      "titulo": "Rigor",
+      "texto": "Somos de Contábeis. Transparência no caixa, respeito nos processos e conta fechada com a diretoria e os associados."
+    }
+  ],
+  "historia": "A Patrimonial nasceu da vontade de dar rosto e voz próprios ao curso de Ciências Contábeis na UFMT. O dragão não foi escolhido por acaso: quem estuda patrimônio sabe o valor do que se guarda — e quem veste o vermelho e o preto sabe o peso de defender esse nome na arena universitária.\n\nDe treinos no campus a noites de torcida, da loja que financia a temporada ao ranking que premia quem coloca a cara a tapa, a atlética cresce como um clube de verdade: com diretoria eleita, calendário de eventos, associados engajados e uma identidade visual que ninguém confunde com outra.\n\nHoje, a Patrimonial é casa de quem quer competir, festejar e deixar o curso mais forte. Cuiabá conhece o dragão. A Contábeis carrega o brasão."
+}

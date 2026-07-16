@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produto · Atlética Patrimonial</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html"><img src="/img/logo.jpeg" alt="" width="46" height="46" /><span class="brand__text"><span class="brand__name">Patrimonial</span><span class="brand__sub">Contábeis · UFMT</span></span></a>
+        <div class="header-actions">
+          <a class="cart-btn" href="./loja.html#carrinho">Carrinho</a>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span class="nav-toggle__bars"></span></button>
+        </div>
+        <nav class="nav" id="menu-principal" data-nav><ul class="nav__list">
+          <li><a class="nav__link" href="./loja.html">Loja</a></li>
+          <li><a class="nav__link" href="./index.html">Home</a></li>
+        </ul></nav>
+      </div>
+    </header>
+    <main>
+      <section class="section"><div class="wrap" data-produto style="display:grid;gap:2rem"><p class="state-msg">Carregando…</p></div></section>
+    </main>
+    <script type="module" src="/src/ts/main.ts"></script>
+    <script type="module">
+      import { fetchJson } from "/src/ts/lib/fetch-data.ts";
+      import { formatBRL } from "/src/ts/lib/format.ts";
+      import { addToCart } from "/src/ts/lib/cart.ts";
+      const id = new URLSearchParams(location.search).get("id");
+      const { products } = await fetchJson("/data/products.json");
+      const p = products.find((x) => x.slug === id || x.id === id) || products[0];
+      document.title = `${p.nome} · Loja Patrimonial`;
+      const root = document.querySelector("[data-produto]");
+      root.style.gridTemplateColumns = "minmax(0,1fr)";
+      if (matchMedia("(min-width:800px)").matches) root.style.gridTemplateColumns = "1fr 1fr";
+      root.innerHTML = `
+        <div style="border:1px solid var(--borda);background:var(--chumbo)"><img src="${p.imagem}" alt="${p.nome}" style="width:100%;aspect-ratio:1;object-fit:cover" /></div>
+        <div>
+          <p class="section__eyebrow">${p.categoria}</p>
+          <h1 class="section__title">${p.nome}</h1>
+          <p style="font-family:var(--fonte-impacto);font-size:2rem;margin:1rem 0">${formatBRL(p.preco)}</p>
+          <p style="color:var(--texto-suave);margin-bottom:1.25rem">${p.descricao}</p>
+          <label style="font-family:var(--fonte-impacto);letter-spacing:.1em;text-transform:uppercase;font-size:.85rem">Cor</label>
+          <select id="cor" style="display:block;width:100%;max-width:16rem;margin:.35rem 0 1rem;min-height:2.6rem;padding:.5rem;background:var(--chumbo);border:1px solid var(--borda);color:var(--branco-osso)">${p.cores.map(c=>`<option>${c}</option>`).join("")}</select>
+          <label style="font-family:var(--fonte-impacto);letter-spacing:.1em;text-transform:uppercase;font-size:.85rem">Tamanho</label>
+          <select id="tam" style="display:block;width:100%;max-width:16rem;margin:.35rem 0 1.25rem;min-height:2.6rem;padding:.5rem;background:var(--chumbo);border:1px solid var(--borda);color:var(--branco-osso)">${p.tamanhos.map(t=>`<option>${t}</option>`).join("")}</select>
+          <button type="button" class="btn btn--primary" id="add">Adicionar ao carrinho</button>
+          <a class="btn btn--ghost" style="margin-left:.5rem" href="./loja.html">Ver loja</a>
+        </div>`;
+      document.getElementById("add").onclick = () => {
+        addToCart({ productId: p.id, nome: p.nome, preco: p.preco, tamanho: document.getElementById("tam").value, cor: document.getElementById("cor").value, imagem: p.imagem });
+        location.href = "./loja.html#carrinho";
+      };
+    </script>
+  </body>
+</html>

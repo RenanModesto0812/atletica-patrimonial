@@ -1,0 +1,117 @@
+/*
+  ═══════════════════════════════════════════════════════════════════════════
+  ATLÉTICA PATRIMONIAL — PLANO DE DIREÇÃO DE DESIGN
+  ═══════════════════════════════════════════════════════════════════════════
+  Paleta: abismo (#0A0A0A) como base; sangue/dragão/brasa em hierarquia de
+  energia; branco-osso quebrado para texto (nunca branco puro). Chumbo para
+  superfícies de card — o vermelho é a fera, o chumbo é o rigor contábil.
+  Tipografia: Cinzel (brasão/institucional), Bebas Neue (impacto/garras),
+  Source Sans 3 (corpo legível). Tríade = emblema + garra + planilha.
+  Layout: hero assimétrico (dragão sangrando à direita, coluna estreita à
+  esquerda); divisores SVG em rachadura (não hairlines); cards de grade retos,
+  cards de destaque com corte diagonal tipo garra.
+  Elemento-assinatura: canvas de brasas/fumaça no hero + glow de “despertar
+  do dragão” no load; ambos desligados com prefers-reduced-motion.
+  O que mudou vs. a 1ª ideia genérica: abandonei o dark+neon solto e o
+  “esports template” com grids iguais — o site respira como cofre: escuro,
+  denso, com uma única faísca (brasa + corte de garra) onde a marca morde.
+  ═══════════════════════════════════════════════════════════════════════════
+*/
+
+:root {
+  /* ── Paleta nomeada ──────────────────────────────────────────────────── */
+  --preto-abismo: #0a0a0a;
+  --vermelho-sangue: #8f0f19;
+  --vermelho-dragao: #b4131f;
+  --vermelho-brasa: #e11d2e;
+  --branco-osso: #f2efe9;
+  --chumbo: #171717;
+  --chumbo-claro: #232323;
+
+  /* ── Derivados semânticos ────────────────────────────────────────────── */
+  --cor-fundo: var(--preto-abismo);
+  --cor-superficie: var(--chumbo);
+  --cor-superficie-elevada: var(--chumbo-claro);
+  --cor-borda: color-mix(in srgb, var(--branco-osso) 12%, transparent);
+  --cor-borda-forte: color-mix(in srgb, var(--vermelho-dragao) 45%, transparent);
+  --cor-texto: var(--branco-osso);
+  --cor-texto-suave: color-mix(in srgb, var(--branco-osso) 68%, transparent);
+  --cor-texto-muted: color-mix(in srgb, var(--branco-osso) 48%, transparent);
+  --cor-acao: var(--vermelho-dragao);
+  --cor-acao-hover: var(--vermelho-brasa);
+  --cor-acao-profunda: var(--vermelho-sangue);
+  --cor-foco: var(--vermelho-brasa);
+  --cor-sucesso: #3d8b5c;
+  --cor-aviso: #c9a227;
+
+  /* ── Tipografia ──────────────────────────────────────────────────────── */
+  --fonte-brasao: "Cinzel", "Times New Roman", serif;
+  --fonte-impacto: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
+  --fonte-corpo: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+
+  --fs-display: clamp(2.75rem, 6vw, 4.5rem);
+  --fs-h1: clamp(2rem, 4vw, 3rem);
+  --fs-h2: clamp(1.5rem, 3vw, 2.25rem);
+  --fs-h3: clamp(1.2rem, 2vw, 1.5rem);
+  --fs-label: clamp(0.85rem, 1.5vw, 1rem);
+  --fs-corpo: 1.0625rem;
+  --fs-pequeno: 0.875rem;
+  --fs-numero: clamp(2.5rem, 5vw, 4rem);
+
+  --lh-aperto: 1.1;
+  --lh-titulo: 1.2;
+  --lh-corpo: 1.65;
+  --ls-impacto: 0.06em;
+  --ls-brasao: 0.12em;
+
+  /* ── Espaçamento (escala 4px) ────────────────────────────────────────── */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-section: clamp(3.5rem, 8vw, 6.5rem);
+
+  /* ── Layout ──────────────────────────────────────────────────────────── */
+  --largura-max: 72rem;
+  --largura-estreita: 38rem;
+  --largura-media: 52rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --header-h: 4.25rem;
+
+  /* ── Raios e cortes ──────────────────────────────────────────────────── */
+  --raio-0: 0;
+  --raio-sm: 2px;
+  --corte-garra: 1.25rem; /* clip-path diagonal em cards de destaque */
+
+  /* ── Sombras e brilhos ───────────────────────────────────────────────── */
+  --sombra-card: 0 8px 32px color-mix(in srgb, #000 55%, transparent);
+  --glow-dragao: 0 0 24px color-mix(in srgb, var(--vermelho-brasa) 45%, transparent),
+    0 0 48px color-mix(in srgb, var(--vermelho-dragao) 25%, transparent);
+  --glow-foco: 0 0 0 3px var(--preto-abismo), 0 0 0 5px var(--vermelho-brasa);
+
+  /* ── Motion ──────────────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-rapida: 150ms;
+  --dur-media: 280ms;
+  --dur-lenta: 520ms;
+
+  /* ── Z-index ─────────────────────────────────────────────────────────── */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-rapida: 0ms;
+    --dur-media: 0ms;
+    --dur-lenta: 0ms;
+  }
+}

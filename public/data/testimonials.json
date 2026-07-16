@@ -1,0 +1,28 @@
+{
+  "testimonials": [
+    {
+      "id": "dep-01",
+      "nome": "Marina S.",
+      "curso": "Ciências Contábeis · 5º semestre",
+      "texto": "Entrei só para assistir um treino e saí com camisa, ranking e um time que me puxa para cima. A Patrimonial é a parte da faculdade que eu não abro mão.",
+      "destaque": true,
+      "foto": "/img/logo.jpeg"
+    },
+    {
+      "id": "dep-02",
+      "nome": "Rafael T.",
+      "curso": "Ciências Contábeis · 7º semestre",
+      "texto": "Aqui o esporte e o curso se encontram de verdade. A gente compete pesado e ainda fecha o caixa com transparência — do jeito que Contábeis tem que ser.",
+      "destaque": true,
+      "foto": "/img/logo.jpeg"
+    },
+    {
+      "id": "dep-03",
+      "nome": "Júlia M.",
+      "curso": "Ciências Contábeis · 3º semestre",
+      "texto": "Caloura e já fui recebida no churrasco, no treino e no grupo da torcida. O dragão não é só logo: é gente que te chama pelo nome.",
+      "destaque": true,
+      "foto": "/img/logo.jpeg"
+    }
+  ]
+}

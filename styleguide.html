@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Style guide — Atlética Patrimonial (UFMT). Fundação de design: tokens, tipografia e componentes."
+    />
+    <title>Style Guide · Atlética Patrimonial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/css/main.css" />
+    <link rel="icon" href="./public/img/logo.jpeg" type="image/jpeg" />
+  </head>
+  <body class="sg-body">
+    <header class="sg-header">
+      <a class="sg-header__brand" href="./styleguide.html">
+        <img
+          src="./public/img/logo.jpeg"
+          alt="Brasão da Atlética Patrimonial"
+          width="44"
+          height="44"
+        />
+        <span class="sg-header__titulo">Patrimonial</span>
+      </a>
+      <span class="sg-header__fase">Fase 0 · Fundação</span>
+    </header>
+
+    <main class="container">
+      <section class="sg-hero" aria-labelledby="sg-hero-titulo">
+        <div class="sg-hero__copy">
+          <p class="sg-hero__eyebrow">Dragão-guardião · Contábeis UFMT</p>
+          <h1 id="sg-hero-titulo" class="sg-hero__titulo">
+            Identidade visual que guarda o patrimônio
+          </h1>
+          <p class="sg-hero__lead">
+            Dualidade fera + rigor técnico: o dragão protege o tesouro; o
+            contador administra o patrimônio. Este style guide trava a paleta,
+            a tipografia e os componentes antes de qualquer página de produção.
+          </p>
+          <div class="cluster">
+            <a class="btn btn--primario" href="#paleta">Ver tokens</a>
+            <a class="btn btn--secundario" href="#checklist">Critério de aceite</a>
+          </div>
+        </div>
+        <div class="sg-hero__visual" aria-hidden="false">
+          <img
+            src="./public/img/banner.png"
+            alt="Banner da Atlética Patrimonial: dragão vermelho e preto com wordmark PATRIMONIAL UFMT"
+            width="1200"
+            height="630"
+          />
+        </div>
+      </section>
+
+      <nav class="sg-nav" aria-label="Seções do style guide">
+        <a href="#direcao">Direção</a>
+        <a href="#paleta">Paleta</a>
+        <a href="#tipografia">Tipografia</a>
+        <a href="#botoes">Botões</a>
+        <a href="#tags">Tags</a>
+        <a href="#cards">Cards</a>
+        <a href="#formularios">Formulários</a>
+        <a href="#assinatura">Assinatura</a>
+        <a href="#checklist">Aceite</a>
+      </nav>
+
+      <!-- Direção -->
+      <section class="sg-bloco" id="direcao" aria-labelledby="dir-titulo">
+        <div class="sg-bloco__cabecalho">
+          <h2 id="dir-titulo">Direção criativa</h2>
+          <p>
+            O site não é um template dark com accent vermelho. É um cofre: denso,
+            institucional nas margens, com uma única ousadia (brasas + glow do
+            dragão) no hero. Cards de catálogo ficam retos e contábeis; cards de
+            gente (staff, depoimentos) levam o corte de garra.
+          </p>
+        </div>
+        <div class="sg-demo-surface stack">
+          <p class="tipo-label">Conceito de layout (prévia verbal)</p>
+          <ul class="stack stack--sm tipo-corpo" style="color: var(--cor-texto-suave)">
+            <li>
+              <strong style="color: var(--branco-osso)">Hero assimétrico</strong>
+              — arte do dragão sangrando para fora da viewport; headline em coluna
+              estreita do outro lado.
+            </li>
+            <li>
+              <strong style="color: var(--branco-osso)">Divisores em rachadura</strong>
+              — SVG/mask irregular, nunca hairline reta genérica.
+            </li>
+            <li>
+              <strong style="color: var(--branco-osso)">Números 01 / 02 / 03</strong>
+              — só em fluxos ordenados (ex.: como comprar na loja).
+            </li>
+            <li>
+              <strong style="color: var(--branco-osso)">Anti-defaults</strong>
+              — sem creme+serifa terracota, sem neon solto, sem layout jornal.
+            </li>
+          </ul>
+          <hr class="divisor-rachadura" aria-hidden="true" />
+          <p class="tipo-muted">
+            Divisor de rachadura ↑ — será o separador padrão entre seções escuras.
+          </p>
+        </div>
+      </section>
+
+      <!-- Paleta -->
+      <section class="sg-bloco" id="paleta" aria-labelledby="paleta-titulo">
+        <div class="sg-bloco__cabecalho">
+          <h2 id="paleta-titulo">Paleta nomeada</h2>
+          <p>
+            Extraída da logo (selo circular) e do banner (textura de tinta/rachadura).
+            Hierarquia de energia: abismo → sangue → dragão → brasa.
+          </p>
+        </div>
+        <div class="sg-swatches">
+          <article class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: #0a0a0a"></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__nome">Preto Abismo</span>
+              <span class="sg-swatch__hex">#0A0A0A</span>
+              <span class="sg-swatch__uso">Fundo base</span>
+            </div>
+          </article>
+          <article class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: #8f0f19"></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__nome">Vermelho Sangue</span>
+              <span class="sg-swatch__hex">#8F0F19</span>
+              <span class="sg-swatch__uso">Seções escuras</span>
+            </div>
+          </article>
+          <article class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: #b4131f"></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__nome">Vermelho Dragão</span>
+              <span class="sg-swatch__hex">#B4131F</span>
+              <span class="sg-swatch__uso">Ação primária</span>
+            </div>
+          </article>
+          <article class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: #e11d2e"></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__nome">Vermelho Brasa</span>
+              <span class="sg-swatch__hex">#E11D2E</span>
+              <span class="sg-swatch__uso">Accent de alta energia</span>
+            </div>
+          </article>
+          <article class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: #f2efe9"></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__nome">Branco Osso</span>
+              <span class="sg-swatch__hex">#F2EFE9</span>
+              <span class="sg-swatch__uso">Texto principal</span>
+            </div>
+          </article>
+          <article class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: #171717"></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__nome">Chumbo</span>
+              <span class="sg-swatch__hex">#171717</span>
+              <span class="sg-swatch__uso">Cards / superfícies</span>
+            </div>
+          </article>
+          <article class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: #232323"></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__nome">Chumbo Claro</span>
+              <span class="sg-swatch__hex">#232323</span>
+              <span class="sg-swatch__uso">Elevação / divisores</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="sg-demo" style="margin-top: var(--sp-6)">
+          <div class="sg-demo-surface--sangue" style="padding: var(--sp-6)">
+            <p class="tipo-h3" style="margin-bottom: var(--sp-3)">
+              Superfície sangue
+            </p>
+            <p style="color: var(--branco-osso); max-width: 40ch">
+              Texto em branco-osso sobre vermelho-sangue — contraste pensado
+              para AA. Usar em blocos de seção, não em parágrafos longos de corpo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tipografia -->
+      <section class="sg-bloco" id="tipografia" aria-labelledby="tipo-titulo">
+        <div class="sg-bloco__cabecalho">
+          <h2 id="tipo-titulo">Tipografia</h2>
+          <p>
+            Tríade deliberada: Cinzel (brasão), Bebas Neue (garras/impacto),
+            Source Sans 3 (corpo). Nunca Inter + serifa genérica.
+          </p>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-row__meta">Display · Cinzel</div>
+          <div class="sg-type-row__sample">
+            <p class="tipo-display">Patrimonial</p>
+            <small>Títulos institucionais e logotipo textual</small>
+          </div>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-type-row__meta">H1 · Cinzel</div>
+          <div class="sg-type-row__sample">
+            <p class="tipo-h1">Ciências Contábeis · UFMT</p>
+            <small>Páginas e seções principais</small>
+          </div>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-type-row__meta">H2 · Cinzel</div>
+          <div class="sg-type-row__sample">
+            <p class="tipo-h2">Próximos eventos</p>
+            <small>Subseções e blocos de conteúdo</small>
+          </div>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-type-row__meta">Impacto · Bebas</div>
+          <div class="sg-type-row__sample">
+            <p class="tipo-h3">Loja · Camisetas · Camisas de jogo</p>
+            <small>CTAs, categorias, títulos de card</small>
+          </div>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-type-row__meta">Número · Bebas</div>
+          <div class="sg-type-row__sample">
+            <p class="tipo-numero">247</p>
+            <small>Pontos de ranking, contadores — só quando o número é o herói</small>
+          </div>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-type-row__meta">Corpo · Source Sans 3</div>
+          <div class="sg-type-row__sample">
+            <p class="tipo-corpo" style="max-width: 48ch">
+              A Atlética Patrimonial reúne estudantes de Ciências Contábeis da
+              UFMT em Cuiabá. Aqui o patrimônio não é só balanço: é a torcida, o
+              colete e o nome que a gente carrega na peito.
+            </p>
+            <small>Textos longos, bios, descrições de produto</small>
+          </div>
+        </div>
+        <div class="sg-type-row">
+          <div class="sg-type-row__meta">Label · Bebas</div>
+          <div class="sg-type-row__sample">
+            <p class="tipo-label">Categoria · Estoque · Temporada 2026</p>
+            <small>Rótulos de formulário e metadados</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Botões -->
+      <section class="sg-bloco" id="botoes" aria-labelledby="btn-titulo">
+        <div class="sg-bloco__cabecalho">
+          <h2 id="btn-titulo">Botões</h2>
+          <p>
+            Cantos retos (sem pill genérico). Primário em vermelho-dragão;
+            brasa só no CTA de máxima urgência.
+          </p>
+        </div>
+        <div class="sg-demo-surface">
+          <div class="sg-demo--row">
+            <button type="button" class="btn btn--primario">Comprar agora</button>
+            <button type="button" class="btn btn--secundario">Ver eventos</button>
+            <button type="button" class="btn btn--brasa">Finalizar pedido</button>
+            <button type="button" class="btn btn--fantasma">Saiba mais</button>
+            <button type="button" class="btn btn--primario btn--sm">P</button>
+            <button type="button" class="btn btn--primario btn--lg">CTA grande</button>
+            <button type="button" class="btn btn--primario" disabled>Indisponível</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tags -->
+      <section class="sg-bloco" id="tags" aria-labelledby="tags-titulo">
+        <div class="sg-bloco__cabecalho">
+          <h2 id="tags-titulo">Tags, passos e ranking</h2>
+          <p>
+            Sequência numérica apenas onde a ordem importa — exemplo: fluxo da loja.
+          </p>
+        </div>
+        <div class="sg-demo-surface stack">
+          <div class="cluster">
+            <span class="tag">Camiseta</span>
+            <span class="tag tag--dragao">Destaque</span>
+            <span class="tag tag--brasa">Esgotando</span>
+            <span class="tag tag--outline">M · G · GG</span>
+            <span class="badge-ranking" aria-label="Posição 1">01</span>
+          </div>
+          <div class="cluster" style="margin-top: var(--sp-4)">
+            <span class="passo">
+              <span class="passo__num">01</span>
+              <span class="passo__sep">/</span>
+              <span class="passo__label">Escolha o produto</span>
+            </span>
+            <span class="passo">
+              <span class="passo__num">02</span>
+              <span class="passo__sep">/</span>
+              <span class="passo__label">Monte o carrinho</span>
+            </span>
+            <span class="passo">
+              <span class="passo__num">03</span>
+              <span class="passo__sep">/</span>
+              <span class="passo__label">Pix ou WhatsApp</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cards -->
+      <section class="sg-bloco" id="cards" aria-labelledby="cards-titulo">
+        <div class="sg-bloco__cabecalho">
+          <h2 id="cards-titulo">Cards</h2>
+          <p>
+            Grade reta para produtos/eventos. Corte de garra e superfície
+            elevada para staff e depoimentos.
+          </p>
+        </div>
+        <div class="sg-demo--cards">
+          <article class="card">
+            <div class="card__media">
+              <div class="sg-media-placeholder">Produto</div>
+            </div>
+            <div class="card__body">
+              <span class="card__meta">Camisetas</span>
+              <h3 class="card__titulo">Camiseta oficial 2026</h3>
+              <p class="card__texto">
+                Malha pesada, brasão frontal. Tamanhos P ao GG. Exemplo de card
+                de catálogo (conteúdo real entra na Fase 3).
+              </p>
+              <div class="card__rodape">
+                <span class="card__preco">R$ 79</span>
+                <button type="button" class="btn btn--primario btn--sm">
+                  Adicionar
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--garra card--destaque">
+            <span class="card__aspas" aria-hidden="true">“</span>
+            <p class="card__texto" style="font-size: 1.05rem; color: var(--branco-osso)">
+              A Patrimonial me deu o time e a rede. Aqui a gente disputa o
+              campeonato e ainda fecha o balanço no fim do semestre.
+            </p>
+            <div>
+              <p class="card__titulo" style="font-size: 1.1rem">Associado · Contábeis</p>
+              <p class="tipo-muted">Depoimento — corte de garra</p>
+            </div>
+          </article>
+
+          <article class="card card--garra card--staff">
+            <div class="card__media">
+              <div class="sg-media-placeholder" style="min-height: 100%">Foto</div>
+            </div>
+            <div class="card__body">
+              <span class="card__meta">Presidência</span>
+              <h3 class="card__titulo">Nome da Diretoria</h3>
+              <p class="card__texto">
+                Bio curta do cargo. Layout de staff com foto circular e borda
+                dragão.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Formulários -->
+      <section class="sg-bloco" id="formularios" aria-labelledby="form-titulo">
+        <div class="sg-bloco__cabecalho">
+          <h2 id="form-titulo">Formulários</h2>
+          <p>
+            Controles em chumbo, borda discreta, foco em vermelho-brasa. Usados
+            no checkout e no contato.
+          </p>
+        </div>
+        <div class="sg-demo-surface" style="max-width: 28rem">
+          <form class="stack" action="#" method="get" onsubmit="return false;">
+            <div class="campo">
+              <label class="campo__label" for="sg-nome">Nome completo</label>
+              <input
+                class="campo__controle"
+                id="sg-nome"
+                name="nome"
+                type="text"
+                autocomplete="name"
+                placeholder="Como prefere ser chamado"
+              />
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="sg-tel">WhatsApp</label>
+              <input
+                class="campo__controle"
+                id="sg-tel"
+                name="telefone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="(65) 90000-0000"
+              />
+              <span class="campo__hint">Usado só para a diretoria confirmar o pedido.</span>
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="sg-tam">Tamanho</label>
+              <select class="campo__controle" id="sg-tam" name="tamanho">
+                <option value="">Selecione</option>
+                <option value="P">P</option>
+                <option value="M">M</option>
+                <option value="G">G</option>
+                <option value="GG">GG</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--primario btn--bloco">
+              Continuar
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Elemento-assinatura -->
+      <section class="sg-bloco" id="assinatura" aria-labelledby="ass-titulo">
+        <div class="sg-bloco__cabecalho">
+          <h2 id="ass-titulo">Elemento-assinatura</h2>
+          <p>
+            Único lugar de ousadia real. No site completo (Fase 1+): canvas de
+            brasas reativo a cursor/scroll + glow de despertar no load. Ambos
+            respeitam <code>prefers-reduced-motion</code>.
+          </p>
+        </div>
+        <div class="sg-demo-surface" style="display: grid; place-items: center; gap: var(--sp-5)">
+          <img
+            class="sg-logo-despertar"
+            src="./public/img/logo.jpeg"
+            alt="Logo Patrimonial com glow de despertar (prévia da animação de carregamento)"
+            width="128"
+            height="128"
+          />
+          <p class="tipo-muted" style="text-align: center; max-width: 36ch">
+            Prévia do “despertar do dragão”: glow vermelho pulsante que
+            estabiliza após o load. Canvas de partículas entra na Fase 1.
+          </p>
+        </div>
+      </section>
+
+      <!-- Checklist -->
+      <section class="sg-bloco" id="checklist" aria-labelledby="check-titulo">
+        <div class="sg-bloco__cabecalho">
+          <h2 id="check-titulo">Critério de aceite — Fase 0</h2>
+          <p>
+            Antes de partir para Vite + TypeScript + home real, confirme que
+            esta fundação carrega a marca sem cheiro de template genérico.
+          </p>
+        </div>
+        <ul class="sg-checklist">
+          <li>
+            Paleta nomeada aplicada (abismo, sangue, dragão, brasa, osso, chumbo)
+            — sem creme/terracota, sem neon solto.
+          </li>
+          <li>
+            Tipografia tríade: Cinzel + Bebas Neue + Source Sans 3, com papéis
+            claros (brasão / impacto / corpo).
+          </li>
+          <li>
+            Componentes com cantos retos, cards de destaque com corte de garra,
+            divisor em rachadura.
+          </li>
+          <li>
+            Logo e banner reais do projeto (não placeholders) presentes neste
+            guide.
+          </li>
+          <li>
+            Direção “fera + rigor contábil” legível no visual e no texto do
+            plano em <code>tokens.css</code>.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="sg-footer container">
+      <p>
+        <strong>Atlética Patrimonial</strong> · Ciências Contábeis · UFMT ·
+        Cuiabá-MT
+      </p>
+      <p style="margin-top: var(--sp-2)">
+        Fase 0 concluída no repositório. Aguardando aprovação para a Fase 1
+        (Vite + TS + hero com canvas).
+      </p>
+    </footer>
+  </body>
+</html>

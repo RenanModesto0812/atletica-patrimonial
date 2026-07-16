@@ -1,0 +1,74 @@
+/* Tags, badges e indicadores sequenciais */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 0.3rem 0.65rem;
+  font-family: var(--fonte-impacto);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--branco-osso);
+  background-color: var(--chumbo-claro);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-0);
+}
+
+.tag--dragao {
+  background-color: color-mix(in srgb, var(--vermelho-dragao) 22%, transparent);
+  border-color: color-mix(in srgb, var(--vermelho-dragao) 55%, transparent);
+  color: var(--branco-osso);
+}
+
+.tag--brasa {
+  background-color: var(--vermelho-brasa);
+  border-color: var(--vermelho-brasa);
+  color: var(--branco-osso);
+}
+
+.tag--outline {
+  background-color: transparent;
+  border-color: color-mix(in srgb, var(--branco-osso) 28%, transparent);
+  color: var(--cor-texto-suave);
+}
+
+/* Passo sequencial — só onde a ordem importa */
+.passo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-family: var(--fonte-impacto);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.passo__num {
+  color: var(--vermelho-brasa);
+  font-size: 1.5rem;
+}
+
+.passo__sep {
+  color: var(--cor-texto-muted);
+  font-size: 0.9rem;
+}
+
+.passo__label {
+  color: var(--branco-osso);
+  font-size: 1rem;
+}
+
+.badge-ranking {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding-inline: 0.4rem;
+  font-family: var(--fonte-impacto);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--branco-osso);
+  background: linear-gradient(160deg, var(--vermelho-dragao), var(--vermelho-sangue));
+  border: 1px solid color-mix(in srgb, var(--vermelho-brasa) 40%, transparent);
+}

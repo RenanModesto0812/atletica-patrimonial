@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diretoria · Atlética Patrimonial</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html"><img src="/img/logo.jpeg" alt="" width="46" height="46" /><span class="brand__text"><span class="brand__name">Patrimonial</span><span class="brand__sub">Contábeis · UFMT</span></span></a>
+        <div class="header-actions">
+          <a class="cart-btn" href="./loja.html">Loja</a>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span class="nav-toggle__bars"></span></button>
+        </div>
+        <nav class="nav" id="menu-principal" data-nav aria-label="Principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="./index.html">Home</a></li>
+            <li><a class="nav__link" href="./diretoria.html">Diretoria</a></li>
+            <li><a class="nav__link" href="./associados.html">Associados</a></li>
+            <li><a class="nav__link" href="./contato.html">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <header class="page-hero">
+        <div class="wrap">
+          <p class="section__eyebrow">Gestão</p>
+          <h1>Diretoria</h1>
+          <p>Quem cuida do patrimônio da atlética — cargos, bios e redes.</p>
+        </div>
+      </header>
+      <section class="section">
+        <div class="wrap grid-cards" data-staff></div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-bottom" style="border:0;margin:0;padding-top:0"><a href="./index.html">Home</a></div></footer>
+    <script type="module" src="/src/ts/main.ts"></script>
+    <script type="module">
+      import { fetchJson } from "/src/ts/lib/fetch-data.ts";
+      const { staff } = await fetchJson("/data/staff.json");
+      document.querySelector("[data-staff]").innerHTML = staff.sort((a,b)=>a.ordem-b.ordem).map((m) => `
+        <article class="card" style="text-align:center">
+          <div class="card__media" style="aspect-ratio:1;max-width:10rem;margin:1.25rem auto 0;border-radius:50%;border:2px solid var(--vermelho-dragao);overflow:hidden">
+            <img src="${m.foto}" alt="Foto — ${m.cargo}" style="object-fit:cover" />
+          </div>
+          <div class="card__body" style="align-items:center">
+            <span class="card__meta">${m.cargo}</span>
+            <h3 class="card__title">${m.nome}</h3>
+            <p class="card__text">${m.bio}</p>
+            <a class="btn btn--sm btn--ghost" href="${m.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </article>`).join("");
+    </script>
+  </body>
+</html>

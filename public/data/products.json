@@ -1,0 +1,56 @@
+{
+  "products": [
+    {
+      "id": "camiseta-oficial-2026",
+      "nome": "Camiseta Oficial Dragão",
+      "slug": "camiseta-oficial-2026",
+      "categoria": "Camisetas",
+      "preco": 89.9,
+      "descricao": "Camiseta preta pesada com o dragão vermelho no peito. Algodão, modelagem unissex — do treino ao rolê no campus.",
+      "cores": ["Preto"],
+      "tamanhos": ["P", "M", "G", "GG"],
+      "imagem": "/img/products/camiseta.jpg",
+      "destaque": true,
+      "estoque": true
+    },
+    {
+      "id": "camisa-jogo",
+      "nome": "Camisa de Jogo",
+      "slug": "camisa-jogo",
+      "categoria": "Camisas",
+      "preco": 129.9,
+      "descricao": "Camisa de jogo preta com laterais vermelhas e brasão do dragão. Visual de arena universitária da Patrimonial.",
+      "cores": ["Preto/Vermelho"],
+      "tamanhos": ["P", "M", "G", "GG"],
+      "imagem": "/img/products/camisa.jpg",
+      "destaque": true,
+      "estoque": true
+    },
+    {
+      "id": "moletom-dragao",
+      "nome": "Moletom Dragão",
+      "slug": "moletom-dragao",
+      "categoria": "Moletons",
+      "preco": 169.9,
+      "descricao": "Moletão preto com capuz, cordão vermelho e dragão em grande escala. Para o frio de Cuiabá e o pós-jogo.",
+      "cores": ["Preto"],
+      "tamanhos": ["M", "G", "GG"],
+      "imagem": "/img/products/moletom.jpg",
+      "destaque": true,
+      "estoque": true
+    },
+    {
+      "id": "bone-patrimonial",
+      "nome": "Boné Patrimonial",
+      "slug": "bone-patrimonial",
+      "categoria": "Acessórios",
+      "preco": 59.9,
+      "descricao": "Boné aba curva preto com dragão bordado na frente. Ajuste de fivela, uso diário no campus.",
+      "cores": ["Preto"],
+      "tamanhos": ["Único"],
+      "imagem": "/img/products/bone.jpg",
+      "destaque": true,
+      "estoque": true
+    }
+  ]
+}

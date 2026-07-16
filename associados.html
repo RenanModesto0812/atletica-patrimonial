@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Associados · Atlética Patrimonial</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html"><img src="/img/logo.jpeg" alt="" width="46" height="46" /><span class="brand__text"><span class="brand__name">Patrimonial</span><span class="brand__sub">Contábeis · UFMT</span></span></a>
+        <div class="header-actions">
+          <a class="cart-btn" href="./loja.html">Loja</a>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span class="nav-toggle__bars"></span></button>
+        </div>
+        <nav class="nav" id="menu-principal" data-nav aria-label="Principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="./index.html">Home</a></li>
+            <li><a class="nav__link" href="./associados.html">Associados</a></li>
+            <li><a class="nav__link" href="./diretoria.html">Diretoria</a></li>
+            <li><a class="nav__link" href="./loja.html">Loja</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <header class="page-hero">
+        <div class="wrap">
+          <p class="section__eyebrow">Comunidade</p>
+          <h1>Associados</h1>
+          <p>Ranking, extrato de pontos e depoimentos de quem veste o dragão.</p>
+        </div>
+      </header>
+      <section class="section">
+        <div class="wrap">
+          <p class="section__eyebrow" data-temp></p>
+          <h2 class="section__title" style="margin-bottom:1rem">Ranking</h2>
+          <p class="section__lead" data-regras style="margin-bottom:1.5rem"></p>
+          <div data-rank-full class="rank-list" style="max-width:40rem"></div>
+        </div>
+      </section>
+      <section class="section" style="background:var(--chumbo)">
+        <div class="wrap">
+          <h2 class="section__title" style="margin-bottom:1.5rem">Depoimentos</h2>
+          <div class="grid-cards" data-deps></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-bottom" style="border:0;margin:0;padding-top:0"><a href="./diretoria.html">Ver diretoria</a><a href="./index.html">Home</a></div></footer>
+    <script type="module" src="/src/ts/main.ts"></script>
+    <script type="module">
+      import { fetchJson } from "/src/ts/lib/fetch-data.ts";
+      const ranking = await fetchJson("/data/ranking.json");
+      const { testimonials } = await fetchJson("/data/testimonials.json");
+      document.querySelector("[data-temp]").textContent = `Temporada ${ranking.temporada} · atualizado ${ranking.atualizadoEm}`;
+      document.querySelector("[data-regras]").textContent = ranking.regrasResumo;
+      document.querySelector("[data-rank-full]").innerHTML = ranking.ranking.map((r) => `
+        <details style="background:var(--preto-abismo);border:1px solid var(--borda);padding:.85rem 1rem;margin-bottom:.5rem">
+          <summary style="cursor:pointer;display:grid;grid-template-columns:2.5rem 1fr auto;gap:.75rem;align-items:center;list-style:none">
+            <span class="rank-row__pos">${String(r.posicao).padStart(2,"0")}</span>
+            <span class="rank-row__name">${r.nome}</span>
+            <span class="rank-row__pts">${r.pontos} pts</span>
+          </summary>
+          <ul style="margin-top:.75rem;padding-left:0;color:var(--texto-suave)">
+            ${r.extrato.map((x) => `<li style="display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid var(--borda)"><span>${x.motivo}</span><strong>${x.pontos}</strong></li>`).join("")}
+          </ul>
+        </details>`).join("");
+      document.querySelector("[data-deps]").innerHTML = testimonials.map((t) => `
+        <article class="quote-card">
+          <span class="quote-card__mark">“</span>
+          <p class="quote-card__text">${t.texto}</p>
+          <div><p class="quote-card__who">${t.nome}</p><p class="quote-card__role">${t.curso}</p></div>
+        </article>`).join("");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+/* Cards — grade reta; destaque com corte de garra */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-0);
+  box-shadow: var(--sombra-card);
+  overflow: hidden;
+  transition:
+    border-color var(--dur-media) var(--ease-out),
+    transform var(--dur-media) var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--cor-borda-forte);
+}
+
+.card__media {
+  aspect-ratio: 4 / 3;
+  background-color: var(--chumbo-claro);
+  overflow: hidden;
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  flex: 1;
+}
+
+.card__meta {
+  font-family: var(--fonte-impacto);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vermelho-brasa);
+}
+
+.card__titulo {
+  font-family: var(--fonte-impacto);
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.card__texto {
+  color: var(--cor-texto-suave);
+  font-size: var(--fs-pequeno);
+  flex: 1;
+}
+
+.card__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: auto;
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--cor-borda);
+}
+
+.card__preco {
+  font-family: var(--fonte-impacto);
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  color: var(--branco-osso);
+}
+
+/* Corte diagonal sutil — “garra rasgando o card” */
+.card--garra {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--corte-garra)),
+    calc(100% - var(--corte-garra)) 100%,
+    0 100%
+  );
+  background:
+    linear-gradient(
+      135deg,
+      transparent calc(100% - var(--corte-garra) - 1px),
+      color-mix(in srgb, var(--vermelho-dragao) 55%, transparent) calc(100% - var(--corte-garra))
+    ),
+    var(--cor-superficie);
+  border-color: color-mix(in srgb, var(--vermelho-dragao) 30%, var(--cor-borda));
+}
+
+.card--garra:hover {
+  border-color: var(--vermelho-dragao);
+}
+
+/* Card de depoimento / staff — superfície elevada */
+.card--destaque {
+  background-color: var(--cor-superficie-elevada);
+  padding: var(--sp-6);
+  gap: var(--sp-4);
+}
+
+.card--destaque .card__aspas {
+  font-family: var(--fonte-brasao);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--vermelho-dragao);
+  opacity: 0.7;
+}
+
+.card--staff {
+  text-align: center;
+  align-items: center;
+}
+
+.card--staff .card__media {
+  width: 7.5rem;
+  height: 7.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--vermelho-dragao);
+  margin-inline: auto;
+  margin-top: var(--sp-5);
+}
+
+.card--staff .card__body {
+  align-items: center;
+  text-align: center;
+}

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Atlética Patrimonial — Ciências Contábeis UFMT, Cuiabá. Esporte, loja, eventos e associados."
+    />
+    <meta property="og:title" content="Atlética Patrimonial · Contábeis UFMT" />
+    <meta
+      property="og:description"
+      content="O dragão que guarda o patrimônio da Contábeis. Fera na quadra. Rigor no balanço."
+    />
+    <meta property="og:image" content="/img/banner.png" />
+    <title>Atlética Patrimonial · Contábeis UFMT</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/css/site.css" />
+  </head>
+  <body>
+    <a class="sr-only" href="#inicio">Ir para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#inicio">
+          <img src="/img/logo.jpeg" alt="" width="46" height="46" />
+          <span class="brand__text">
+            <span class="brand__name">Patrimonial</span>
+            <span class="brand__sub">Contábeis · UFMT</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <a class="cart-btn" href="#loja" aria-label="Ir para a loja">
+            Loja
+            <span class="cart-btn__count" data-cart-count hidden>0</span>
+          </a>
+          <button
+            class="nav-toggle"
+            type="button"
+            data-nav-toggle
+            aria-expanded="false"
+            aria-controls="menu-principal"
+            aria-label="Abrir menu"
+          >
+            <span class="nav-toggle__bars" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <nav class="nav" id="menu-principal" data-nav aria-label="Principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="#inicio">Início</a></li>
+            <li><a class="nav__link" href="#sobre">Sobre</a></li>
+            <li><a class="nav__link" href="#eventos">Eventos</a></li>
+            <li><a class="nav__link" href="#loja">Loja</a></li>
+            <li><a class="nav__link" href="#associados">Associados</a></li>
+            <li><a class="nav__link" href="#gestao">Gestão</a></li>
+            <li><a class="nav__link" href="#galeria">Galeria</a></li>
+            <li><a class="nav__link" href="#contato">Contato</a></li>
+            <li>
+              <a class="btn btn--primary btn--sm nav__cta" href="#loja">Vestir o dragão</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- INÍCIO / HERO -->
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero__bg" aria-hidden="true">
+          <img src="/img/banner.png" alt="" width="1920" height="1080" fetchpriority="high" />
+        </div>
+        <div class="hero__veil" aria-hidden="true"></div>
+        <canvas class="hero__canvas" data-embers aria-hidden="true"></canvas>
+        <div class="hero__giant" aria-hidden="true">DRAGÃO</div>
+
+        <div class="hero__content">
+          <div class="hero__logo-wrap">
+            <img
+              class="hero__logo"
+              data-dragon-awake
+              src="/img/logo.jpeg"
+              alt="Brasão da Atlética Patrimonial"
+              width="96"
+              height="96"
+            />
+          </div>
+          <p class="hero__kicker">Atlética · Contábeis · UFMT Cuiabá</p>
+          <h1 id="hero-title" class="hero__title">Patri&shy;monial</h1>
+          <p class="hero__tagline" data-tagline>Fera na quadra. Rigor no balanço.</p>
+          <p class="hero__text" data-slogan>
+            O dragão que guarda o patrimônio da Contábeis — esporte, torcida, loja e ranking
+            de quem veste o vermelho e o preto.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#eventos">Próximos jogos</a>
+            <a class="btn btn--ghost" href="#loja">Loja oficial</a>
+            <a class="btn btn--ghost" href="#associados">Ranking</a>
+          </div>
+          <div class="hero__stats" aria-label="Números da atlética">
+            <div class="hero__stat">
+              <strong>01</strong>
+              <span>Curso · Contábeis</span>
+            </div>
+            <div class="hero__stat">
+              <strong>UFMT</strong>
+              <span>Cuiabá-MT</span>
+            </div>
+            <div class="hero__stat">
+              <strong>26</strong>
+              <span>Temporada</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>Patrimonial</span><span>Dragão Guardião</span><span>Contábeis UFMT</span>
+          <span>Cuiabá-MT</span><span>Vestir o vermelho</span><span>Fera na quadra</span>
+          <span>Patrimonial</span><span>Dragão Guardião</span><span>Contábeis UFMT</span>
+          <span>Cuiabá-MT</span><span>Vestir o vermelho</span><span>Fera na quadra</span>
+        </div>
+      </div>
+
+      <!-- SOBRE -->
+      <section class="section about-strip" id="sobre" aria-labelledby="sobre-title">
+        <div class="wrap about-strip__grid">
+          <div>
+            <p class="section__eyebrow">Quem somos</p>
+            <h2 id="sobre-title" class="section__title">O dragão da Contábeis</h2>
+            <p data-about-lead>
+              A Atlética Patrimonial é o braço esportivo e cultural dos estudantes de Ciências
+              Contábeis da UFMT, em Cuiabá.
+            </p>
+            <div class="values" data-about-values></div>
+            <div style="margin-top: 1.75rem">
+              <h3 class="section__title section__title--sm">História</h3>
+              <p class="prose" data-historia style="margin-top: 0.75rem"></p>
+            </div>
+            <div class="two-col" style="margin-top: 1.5rem">
+              <div>
+                <h3 class="section__title section__title--sm">Missão</h3>
+                <p class="prose" data-missao style="margin-top: 0.5rem; white-space: normal"></p>
+              </div>
+              <div>
+                <h3 class="section__title section__title--sm">Visão</h3>
+                <p class="prose" data-visao style="margin-top: 0.5rem; white-space: normal"></p>
+              </div>
+            </div>
+          </div>
+          <div class="about-strip__seal">
+            <img
+              src="/img/logo.jpeg"
+              alt="Selo circular Patrimonial — Ciências Contábeis UFMT"
+              width="320"
+              height="320"
+            />
+          </div>
+        </div>
+      </section>
+
+      <div class="slash" aria-hidden="true"></div>
+
+      <!-- EVENTOS -->
+      <section class="section" id="eventos" aria-labelledby="eventos-title">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="section__eyebrow">Calendário</p>
+              <h2 id="eventos-title" class="section__title">Eventos</h2>
+              <p class="section__lead">Treino, copa, churrasco — o dragão não fica parado.</p>
+            </div>
+            <div class="filter-row">
+              <button type="button" class="btn btn--sm btn--primary" data-event-filter="todos">
+                Todos
+              </button>
+              <button type="button" class="btn btn--sm btn--ghost" data-event-filter="proximo">
+                Próximos
+              </button>
+              <button type="button" class="btn btn--sm btn--ghost" data-event-filter="realizado">
+                Realizados
+              </button>
+            </div>
+          </div>
+          <div class="event-rail" data-events>
+            <p class="state-msg">Carregando eventos…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOJA -->
+      <section class="section section--loja" id="loja" aria-labelledby="loja-title">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="section__eyebrow">Merch oficial</p>
+              <h2 id="loja-title" class="section__title">Loja do dragão</h2>
+              <p class="section__lead">
+                Camiseta, camisa de jogo, moletão e boné na identidade Patrimonial. Pedido via
+                WhatsApp e Pix.
+              </p>
+              <div class="steps" aria-label="Como comprar">
+                <div><span>01</span> Escolha</div>
+                <div><span>02</span> Carrinho</div>
+                <div><span>03</span> WhatsApp / Pix</div>
+              </div>
+            </div>
+            <div class="filter-row" data-cat-filters></div>
+          </div>
+          <div class="grid-cards grid-cards--lookbook" data-store>
+            <p class="state-msg">Carregando produtos…</p>
+          </div>
+
+          <div id="carrinho" class="cart-panel">
+            <h3 class="section__title section__title--sm">Carrinho</h3>
+            <p class="muted" style="margin: 0.5rem 0 1rem">
+              Salvo neste navegador. Não sincroniza entre celulares.
+            </p>
+            <div data-cart-lines>
+              <p class="muted">Carrinho vazio.</p>
+            </div>
+            <p
+              style="
+                margin-top: 1rem;
+                font-family: var(--fonte-impacto);
+                font-size: 1.5rem;
+                letter-spacing: 0.06em;
+              "
+            >
+              Total: <span data-cart-total>R$&nbsp;0,00</span>
+            </p>
+            <form data-checkout class="form-stack" style="margin-top: 1.25rem" hidden>
+              <div>
+                <label class="field-label" for="nome">Nome</label>
+                <input class="field-control" id="nome" name="nome" required autocomplete="name" />
+              </div>
+              <div>
+                <label class="field-label" for="tel">Telefone / WhatsApp</label>
+                <input class="field-control" id="tel" name="tel" required autocomplete="tel" />
+              </div>
+              <button class="btn btn--primary" type="submit">Gerar WhatsApp + Pix</button>
+            </form>
+            <div class="checkout-box" data-checkout-result hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="slash" aria-hidden="true"></div>
+
+      <!-- ASSOCIADOS -->
+      <section class="section associados-destaque" id="associados" aria-labelledby="assoc-title">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="section__eyebrow">Comunidade</p>
+              <h2 id="assoc-title" class="section__title">Associados</h2>
+              <p class="section__lead">Ranking com extrato de pontos e depoimentos de quem veste o dragão.</p>
+            </div>
+          </div>
+          <p class="section__eyebrow" data-temp></p>
+          <p class="section__lead" data-regras style="margin-bottom: 1.25rem"></p>
+          <div data-rank-full class="rank-list" style="max-width: 40rem; margin-bottom: 2.5rem"></div>
+          <h3 class="section__title section__title--sm" style="margin-bottom: 1rem">Depoimentos</h3>
+          <div class="grid-cards" data-deps></div>
+        </div>
+      </section>
+
+      <!-- GESTÃO -->
+      <section class="section" id="gestao" aria-labelledby="gestao-title">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="section__eyebrow">Quem faz a atlética</p>
+              <h2 id="gestao-title" class="section__title">Gestão</h2>
+              <p class="section__lead">
+                Pessoas reais, cada uma na sua gestão — foto, área e Instagram.
+              </p>
+            </div>
+          </div>
+          <div data-staff>
+            <p class="state-msg">Carregando…</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="slash" aria-hidden="true"></div>
+
+      <!-- GALERIA -->
+      <section class="section section--galeria" id="galeria" aria-labelledby="gal-title">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="section__eyebrow">Arquivo visual</p>
+              <h2 id="gal-title" class="section__title">Galeria</h2>
+              <p class="section__lead">Brasão, merch e registros. Clique para ampliar (Esc fecha).</p>
+            </div>
+          </div>
+          <div class="gal-grid" data-gal></div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section class="section" id="contato" aria-labelledby="contato-title">
+        <div class="wrap" style="max-width: 40rem">
+          <p class="section__eyebrow">Fale com o dragão</p>
+          <h2 id="contato-title" class="section__title">Contato</h2>
+          <p class="section__lead" style="margin-bottom: 1.25rem">
+            WhatsApp, Instagram ou formulário para a gestão.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn--primary" data-wa href="#" target="_blank" rel="noopener noreferrer"
+              >WhatsApp</a
+            >
+            <a class="btn btn--ghost" data-ig href="#" target="_blank" rel="noopener noreferrer"
+              >Instagram</a
+            >
+          </div>
+          <form data-contact class="form-stack">
+            <div>
+              <label class="field-label" for="c-nome">Nome</label>
+              <input
+                class="field-control"
+                id="c-nome"
+                name="nome"
+                required
+                autocomplete="name"
+              />
+            </div>
+            <div>
+              <label class="field-label" for="c-email">E-mail</label>
+              <input
+                class="field-control"
+                id="c-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+              />
+            </div>
+            <div>
+              <label class="field-label" for="c-msg">Mensagem</label>
+              <textarea
+                class="field-control"
+                id="c-msg"
+                name="mensagem"
+                required
+                rows="5"
+                style="resize: vertical; min-height: 8rem"
+              ></textarea>
+            </div>
+            <button class="btn btn--primary" type="submit">Enviar</button>
+            <p class="muted" data-form-status style="font-size: 0.9rem"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="cta-band" aria-labelledby="cta-title">
+        <div class="wrap cta-band__inner">
+          <div>
+            <h2 id="cta-title">Quer vestir o dragão?</h2>
+            <p>Feche a camisa na loja ou chame a gestão no WhatsApp.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem">
+            <a class="btn btn--ghost" href="#loja">Ir para a loja</a>
+            <a class="btn btn--primary" href="#contato">Contato</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <img src="/img/logo.jpeg" alt="" width="52" height="52" />
+          <div>
+            <strong>Atlética Patrimonial</strong>
+            <p>Ciências Contábeis · UFMT · Cuiabá-MT. O dragão que guarda o patrimônio.</p>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <a href="#sobre">Sobre</a>
+          <a href="#eventos">Eventos</a>
+          <a href="#loja">Loja</a>
+          <a href="#associados">Associados</a>
+          <a href="#galeria">Galeria</a>
+        </div>
+        <div class="footer-col">
+          <h3>Contato</h3>
+          <a href="#contato">Formulário</a>
+          <a href="#gestao">Gestão</a>
+          <a href="#loja">Loja / Pix</a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© 2026 Atlética Patrimonial · Contábeis UFMT</span>
+        <span>Página única · pedido via WhatsApp e Pix</span>
+      </div>
+    </footer>
+
+    <div
+      class="lb"
+      data-lightbox
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Imagem ampliada"
+    >
+      <button type="button" class="btn btn--ghost lb__close" data-lb-close>Fechar</button>
+      <img class="lb__img" data-lb-img alt="" />
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
