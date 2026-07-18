@@ -52,30 +52,6 @@
       </section>
     </main>
     <footer class="site-footer"><div class="wrap footer-bottom" style="border:0;margin:0;padding-top:0"><a href="./diretoria.html">Ver diretoria</a><a href="./index.html">Home</a></div></footer>
-    <script type="module" src="/src/ts/main.ts"></script>
-    <script type="module">
-      import { fetchJson } from "/src/ts/lib/fetch-data.ts";
-      const ranking = await fetchJson("/data/ranking.json");
-      const { testimonials } = await fetchJson("/data/testimonials.json");
-      document.querySelector("[data-temp]").textContent = `Temporada ${ranking.temporada} · atualizado ${ranking.atualizadoEm}`;
-      document.querySelector("[data-regras]").textContent = ranking.regrasResumo;
-      document.querySelector("[data-rank-full]").innerHTML = ranking.ranking.map((r) => `
-        <details style="background:var(--preto-abismo);border:1px solid var(--borda);padding:.85rem 1rem;margin-bottom:.5rem">
-          <summary style="cursor:pointer;display:grid;grid-template-columns:2.5rem 1fr auto;gap:.75rem;align-items:center;list-style:none">
-            <span class="rank-row__pos">${String(r.posicao).padStart(2,"0")}</span>
-            <span class="rank-row__name">${r.nome}</span>
-            <span class="rank-row__pts">${r.pontos} pts</span>
-          </summary>
-          <ul style="margin-top:.75rem;padding-left:0;color:var(--texto-suave)">
-            ${r.extrato.map((x) => `<li style="display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid var(--borda)"><span>${x.motivo}</span><strong>${x.pontos}</strong></li>`).join("")}
-          </ul>
-        </details>`).join("");
-      document.querySelector("[data-deps]").innerHTML = testimonials.map((t) => `
-        <article class="quote-card">
-          <span class="quote-card__mark">“</span>
-          <p class="quote-card__text">${t.texto}</p>
-          <div><p class="quote-card__who">${t.nome}</p><p class="quote-card__role">${t.curso}</p></div>
-        </article>`).join("");
-    </script>
+    <script type="module" src="/src/ts/pages/associados.ts"></script>
   </body>
 </html>

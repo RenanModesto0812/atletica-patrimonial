@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin · Atlética Patrimonial</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/css/main.css" />
+    <style>
+      .admin-gate {
+        min-height: calc(100vh - 4rem);
+        display: grid;
+        place-items: center;
+        padding: var(--sp-6) var(--gutter, 1.25rem);
+      }
+      .admin-card {
+        width: min(100%, 26rem);
+        padding: 1.75rem;
+        background: var(--chumbo);
+        border: 1px solid var(--borda, var(--cor-borda));
+      }
+      .admin-card h1 {
+        font-family: var(--fonte-impacto);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 1.75rem;
+        margin: 0.35rem 0 1.25rem;
+      }
+      .admin-shell {
+        padding-bottom: 4rem;
+      }
+      .admin-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--borda, var(--cor-borda));
+      }
+      .admin-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .admin-panel[hidden] {
+        display: none !important;
+      }
+      .admin-table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--borda, var(--cor-borda));
+        background: var(--preto-abismo, #0a0a0a);
+      }
+      .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+      .admin-table th,
+      .admin-table td {
+        padding: 0.7rem 0.85rem;
+        text-align: left;
+        border-bottom: 1px solid var(--borda, var(--cor-borda));
+        vertical-align: middle;
+      }
+      .admin-table th {
+        font-family: var(--fonte-impacto);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        color: var(--texto-suave, var(--cor-texto-suave));
+        background: var(--chumbo);
+      }
+      .admin-table img.thumb {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        background: #000;
+        border: 1px solid var(--borda, var(--cor-borda));
+      }
+      .admin-form {
+        display: grid;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        padding: 1.25rem;
+        background: var(--chumbo);
+        border: 1px solid var(--borda, var(--cor-borda));
+      }
+      .admin-form h3 {
+        font-family: var(--fonte-impacto);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin: 0;
+        font-size: 1.2rem;
+      }
+      .admin-form .row-2 {
+        display: grid;
+        gap: 1rem;
+      }
+      @media (min-width: 640px) {
+        .admin-form .row-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .admin-msg {
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+        color: var(--texto-suave, var(--cor-texto-suave));
+      }
+      .admin-msg.is-error {
+        color: var(--vermelho-brasa);
+      }
+      .admin-msg.is-ok {
+        color: var(--cor-sucesso, #3d8b5c);
+      }
+      .admin-check {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--fonte-impacto);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+      }
+      .gal-admin-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      .gal-admin-item {
+        position: relative;
+        border: 1px solid var(--borda, var(--cor-borda));
+        background: #000;
+      }
+      .gal-admin-item img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        display: block;
+      }
+      .gal-admin-item .btn {
+        position: absolute;
+        bottom: 0.35rem;
+        right: 0.35rem;
+      }
+      .extrato-editor {
+        display: grid;
+        gap: 0.5rem;
+      }
+      .extrato-row {
+        display: grid;
+        grid-template-columns: 1fr 5rem auto;
+        gap: 0.5rem;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html">
+          <img src="/img/logo.jpeg" alt="" width="46" height="46" />
+          <span class="brand__text">
+            <span class="brand__name">Patrimonial</span>
+            <span class="brand__sub">Painel admin</span>
+          </span>
+        </a>
+        <div class="header-actions">
+          <a class="cart-btn" href="./index.html">Site</a>
+          <button
+            class="nav-toggle"
+            type="button"
+            data-nav-toggle
+            aria-expanded="false"
+            aria-controls="menu-principal"
+            aria-label="Abrir menu"
+          >
+            <span class="nav-toggle__bars"></span>
+          </button>
+        </div>
+        <nav class="nav" id="menu-principal" data-nav aria-label="Principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="./index.html">Site público</a></li>
+            <li><a class="nav__link" href="./loja.html">Loja</a></li>
+            <li><a class="nav__link" href="./admin.html" aria-current="page">Admin</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Login -->
+      <section class="admin-gate" data-login-view>
+        <div class="admin-card">
+          <p class="section__eyebrow">Diretoria</p>
+          <h1>Entrar no painel</h1>
+          <p class="muted" style="margin-bottom: 1.25rem">
+            Acesso restrito a administradores cadastrados no Firebase.
+          </p>
+          <form data-login-form class="stack" style="display: grid; gap: 1rem">
+            <div class="campo">
+              <label class="campo__label" for="login-email">E-mail</label>
+              <input
+                class="campo__controle"
+                id="login-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="username"
+              />
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="login-senha">Senha</label>
+              <input
+                class="campo__controle"
+                id="login-senha"
+                name="password"
+                type="password"
+                required
+                autocomplete="current-password"
+              />
+            </div>
+            <button class="btn btn--primary" type="submit">Entrar</button>
+            <p class="admin-msg" data-login-msg hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Painel -->
+      <section class="section admin-shell" data-panel-view hidden>
+        <div class="wrap">
+          <div class="admin-bar">
+            <div>
+              <p class="section__eyebrow">Painel administrativo</p>
+              <h1 class="section__title" style="font-size: 1.75rem; margin: 0.25rem 0 0">
+                Gestão do dragão
+              </h1>
+              <p class="muted" style="margin-top: 0.35rem">
+                Logado como <strong data-admin-email></strong>
+              </p>
+            </div>
+            <button type="button" class="btn btn--ghost" data-logout>Sair</button>
+          </div>
+
+          <div class="admin-tabs" role="tablist" aria-label="Seções do admin">
+            <button type="button" class="btn btn--sm btn--primary" data-tab="produtos" role="tab">
+              Produtos
+            </button>
+            <button type="button" class="btn btn--sm btn--ghost" data-tab="galeria" role="tab">
+              Galeria
+            </button>
+            <button type="button" class="btn btn--sm btn--ghost" data-tab="associados" role="tab">
+              Associados
+            </button>
+          </div>
+
+          <!-- Produtos -->
+          <div class="admin-panel" data-panel="produtos" role="tabpanel">
+            <div class="section__head" style="margin-bottom: 1rem">
+              <h2 class="section__title" style="font-size: 1.35rem">Produtos da loja</h2>
+              <button type="button" class="btn btn--sm btn--primary" data-produto-novo>Novo produto</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Foto</th>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody data-produtos-tbody>
+                  <tr>
+                    <td colspan="6"><p class="state-msg">Carregando…</p></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <form class="admin-form" data-produto-form hidden>
+              <h3 data-produto-form-title>Novo produto</h3>
+              <input type="hidden" name="id" />
+              <div class="row-2">
+                <div class="campo">
+                  <label class="campo__label" for="p-nome">Nome</label>
+                  <input class="campo__controle" id="p-nome" name="nome" required />
+                </div>
+                <div class="campo">
+                  <label class="campo__label" for="p-slug">Slug (URL)</label>
+                  <input class="campo__controle" id="p-slug" name="slug" required />
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="campo">
+                  <label class="campo__label" for="p-cat">Categoria</label>
+                  <input class="campo__controle" id="p-cat" name="categoria" required />
+                </div>
+                <div class="campo">
+                  <label class="campo__label" for="p-preco">Preço (R$)</label>
+                  <input class="campo__controle" id="p-preco" name="preco" type="number" min="0" step="0.01" required />
+                </div>
+              </div>
+              <div class="campo">
+                <label class="campo__label" for="p-desc">Descrição</label>
+                <textarea class="campo__controle" id="p-desc" name="descricao" rows="3" required></textarea>
+              </div>
+              <div class="row-2">
+                <div class="campo">
+                  <label class="campo__label" for="p-cores">Cores (separadas por vírgula)</label>
+                  <input class="campo__controle" id="p-cores" name="cores" placeholder="Preto, Vermelho" required />
+                </div>
+                <div class="campo">
+                  <label class="campo__label" for="p-tams">Tamanhos (separados por vírgula)</label>
+                  <input class="campo__controle" id="p-tams" name="tamanhos" placeholder="P, M, G, GG" required />
+                </div>
+              </div>
+              <div class="campo">
+                <label class="campo__label" for="p-img">Imagem</label>
+                <input class="campo__controle" id="p-img" name="imagemFile" type="file" accept="image/*" />
+                <p class="campo__hint">Ao editar, deixe vazio para manter a foto atual.</p>
+                <img data-produto-preview alt="" hidden style="margin-top:0.75rem;max-width:8rem;border:1px solid var(--borda)" />
+              </div>
+              <div class="cluster">
+                <label class="admin-check"><input type="checkbox" name="estoque" checked /> Em estoque</label>
+                <label class="admin-check"><input type="checkbox" name="destaque" /> Destaque</label>
+              </div>
+              <div class="cluster">
+                <button class="btn btn--primary" type="submit">Salvar produto</button>
+                <button class="btn btn--ghost" type="button" data-produto-cancel>Cancelar</button>
+              </div>
+              <p class="admin-msg" data-produto-msg hidden></p>
+            </form>
+          </div>
+
+          <!-- Galeria -->
+          <div class="admin-panel" data-panel="galeria" role="tabpanel" hidden>
+            <h2 class="section__title" style="font-size: 1.35rem; margin-bottom: 1rem">Galeria por evento</h2>
+            <div class="campo" style="max-width: 28rem">
+              <label class="campo__label" for="g-evento">Evento</label>
+              <select class="campo__controle" id="g-evento" data-galeria-evento></select>
+            </div>
+            <div class="campo" style="max-width: 28rem; margin-top: 1rem">
+              <label class="campo__label" for="g-files">Adicionar fotos</label>
+              <input class="campo__controle" id="g-files" type="file" accept="image/*" multiple data-galeria-files />
+            </div>
+            <button type="button" class="btn btn--primary" style="margin-top: 1rem" data-galeria-upload>
+              Enviar fotos
+            </button>
+            <p class="admin-msg" data-galeria-msg hidden></p>
+            <div class="gal-admin-grid" data-galeria-grid></div>
+          </div>
+
+          <!-- Associados -->
+          <div class="admin-panel" data-panel="associados" role="tabpanel" hidden>
+            <div class="section__head" style="margin-bottom: 1rem">
+              <h2 class="section__title" style="font-size: 1.35rem">Ranking de associados</h2>
+              <button type="button" class="btn btn--sm btn--primary" data-assoc-novo>Novo associado</button>
+            </div>
+            <p class="muted" style="margin-bottom: 1rem">
+              A posição é calculada automaticamente por pontos (maior → 1º).
+            </p>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Nome</th>
+                    <th>Pontos</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody data-assoc-tbody>
+                  <tr>
+                    <td colspan="4"><p class="state-msg">Carregando…</p></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <form class="admin-form" data-assoc-form hidden>
+              <h3 data-assoc-form-title>Novo associado</h3>
+              <input type="hidden" name="id" />
+              <div class="row-2">
+                <div class="campo">
+                  <label class="campo__label" for="a-nome">Nome</label>
+                  <input class="campo__controle" id="a-nome" name="nome" required />
+                </div>
+                <div class="campo">
+                  <label class="campo__label" for="a-pontos">Pontos totais</label>
+                  <input class="campo__controle" id="a-pontos" name="pontos" type="number" min="0" step="1" required />
+                </div>
+              </div>
+              <div>
+                <p class="campo__label" style="margin-bottom: 0.5rem">Extrato de pontos</p>
+                <div class="extrato-editor" data-extrato-list></div>
+                <button type="button" class="btn btn--sm btn--ghost" style="margin-top: 0.5rem" data-extrato-add>
+                  + Linha no extrato
+                </button>
+              </div>
+              <div class="cluster">
+                <button class="btn btn--primary" type="submit">Salvar associado</button>
+                <button class="btn btn--ghost" type="button" data-assoc-cancel>Cancelar</button>
+              </div>
+              <p class="admin-msg" data-assoc-msg hidden></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-bottom" style="border: 0; margin: 0; padding-top: 0">
+        <span>© 2026 Atlética Patrimonial · Admin</span>
+        <a href="./index.html">Voltar ao site</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/ts/pages/admin.ts"></script>
+  </body>
+</html>

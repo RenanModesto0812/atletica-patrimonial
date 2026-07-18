@@ -54,35 +54,6 @@
       <img class="lb__img" data-lb-img alt="" />
     </div>
     <footer class="site-footer"><div class="wrap footer-bottom" style="border:0;margin:0;padding-top:0"><a href="./index.html">Home</a></div></footer>
-    <script type="module" src="/src/ts/main.ts"></script>
-    <script type="module">
-      import { fetchJson } from "/src/ts/lib/fetch-data.ts";
-      const { events } = await fetchJson("/data/events.json");
-      const imgs = [
-        { src: "/img/logo.jpeg", alt: "Brasão circular da Atlética Patrimonial" },
-        { src: "/img/banner.png", alt: "Banner oficial PATRIMONIAL UFMT com dragão" },
-        ...events.flatMap((e) => e.galeria.map((src, i) => ({ src, alt: `${e.titulo} — foto ${i + 1}` }))),
-      ];
-      const unique = [...new Map(imgs.map((i) => [i.src + i.alt, i])).values()];
-      const gal = document.querySelector("[data-gal]");
-      const lb = document.querySelector("[data-lightbox]");
-      const lbImg = document.querySelector("[data-lb-img]");
-      const open = (src, alt) => {
-        lbImg.src = src; lbImg.alt = alt; lb.hidden = false;
-        document.body.style.overflow = "hidden";
-        document.querySelector("[data-lb-close]").focus();
-      };
-      const close = () => { lb.hidden = true; document.body.style.overflow = ""; };
-      gal.innerHTML = unique.map((i, idx) => `
-        <button type="button" data-i="${idx}" aria-label="Ampliar: ${i.alt}">
-          <img src="${i.src}" alt="${i.alt}" loading="lazy" />
-        </button>`).join("");
-      gal.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
-        const i = unique[Number(b.dataset.i)]; open(i.src, i.alt);
-      }));
-      document.querySelector("[data-lb-close]").addEventListener("click", close);
-      lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-    </script>
+    <script type="module" src="/src/ts/pages/galeria.ts"></script>
   </body>
 </html>

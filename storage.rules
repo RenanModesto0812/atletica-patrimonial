@@ -1,0 +1,33 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Checa documento admins/{uid} no Firestore
+    function isAdmin() {
+      return isSignedIn()
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+
+    function isImage() {
+      return request.resource != null
+        && request.resource.contentType.matches('image/.*')
+        && request.resource.size < 8 * 1024 * 1024;
+    }
+
+    // Leitura pública; upload/exclusão só admin
+    match /produtos/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isImage();
+      allow delete: if isAdmin();
+    }
+
+    match /eventos/{eventoId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isImage();
+      allow delete: if isAdmin();
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import QRCode from "qrcode";
 import { initNav } from "../lib/nav";
 import { fetchJson } from "../lib/fetch-data";
+import { getProdutos } from "../lib/firestore-data";
 import { formatBRL } from "../lib/format";
 import {
   addToCart,
@@ -235,15 +236,21 @@ async function onCheckout(e: Event): Promise<void> {
 }
 
 async function boot(): Promise<void> {
-  config = await fetchJson<SiteConfig>("/data/site-config.json");
-  const data = await fetchJson<{ products: Product[] }>("/data/products.json");
-  products = data.products;
-  paintFilters();
-  paintStore();
-  paintCart();
-  checkoutForm?.addEventListener("submit", (ev) => {
-    void onCheckout(ev);
-  });
+  try {
+    config = await fetchJson<SiteConfig>("/data/site-config.json");
+    products = await getProdutos();
+    paintFilters();
+    paintStore();
+    paintCart();
+    checkoutForm?.addEventListener("submit", (ev) => {
+      void onCheckout(ev);
+    });
+  } catch (err) {
+    console.error(err);
+    if (storeRoot) {
+      storeRoot.innerHTML = `<p class="state-msg">Não foi possível carregar o catálogo.</p>`;
+    }
+  }
 }
 
 void boot();

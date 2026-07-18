@@ -1,4 +1,5 @@
 import { fetchJson } from "../lib/fetch-data";
+import { getAssociados, getEventos, getProdutos } from "../lib/firestore-data";
 import { formatBRL, formatDateBR } from "../lib/format";
 import { initEmbers } from "../lib/embers";
 import type {
@@ -40,13 +41,12 @@ async function renderAbout(config: SiteConfig): Promise<void> {
   });
 }
 
-async function renderEvents(): Promise<void> {
+async function renderEvents(events: EventItem[]): Promise<void> {
   const root = document.querySelector("[data-events]");
   if (!root) return;
 
   try {
-    const data = await fetchJson<{ events: EventItem[] }>("/data/events.json");
-    const próximos = data.events
+    const próximos = events
       .filter((e) => e.status === "proximo")
       .sort((a, b) => a.data.localeCompare(b.data))
       .slice(0, 3);
@@ -81,13 +81,12 @@ async function renderEvents(): Promise<void> {
   }
 }
 
-async function renderProducts(): Promise<void> {
+async function renderProducts(products: Product[]): Promise<void> {
   const root = document.querySelector("[data-products]");
   if (!root) return;
 
   try {
-    const data = await fetchJson<{ products: Product[] }>("/data/products.json");
-    const featured = data.products.filter((p) => p.destaque).slice(0, 3);
+    const featured = products.filter((p) => p.destaque).slice(0, 3);
     root.replaceChildren();
     featured.forEach((product) => {
       const card = el("article", "card");
@@ -113,15 +112,14 @@ async function renderProducts(): Promise<void> {
   }
 }
 
-async function renderAssociados(): Promise<void> {
+async function renderAssociados(ranking: RankEntry[]): Promise<void> {
   const quoteRoot = document.querySelector("[data-testimonial]");
   const rankRoot = document.querySelector("[data-ranking]");
   const staffRoot = document.querySelector("[data-staff-mini]");
 
   try {
-    const [testimonials, ranking, staff] = await Promise.all([
+    const [testimonials, staff] = await Promise.all([
       fetchJson<{ testimonials: Testimonial[] }>("/data/testimonials.json"),
-      fetchJson<{ ranking: RankEntry[]; temporada: string }>("/data/ranking.json"),
       fetchJson<{ staff: StaffMember[] }>("/data/staff.json"),
     ]);
 
@@ -141,7 +139,7 @@ async function renderAssociados(): Promise<void> {
 
     if (rankRoot) {
       rankRoot.replaceChildren();
-      ranking.ranking.slice(0, 5).forEach((row) => {
+      ranking.slice(0, 5).forEach((row) => {
         const item = el("div", "rank-row");
         item.innerHTML = `
           <span class="rank-row__pos">${String(row.posicao).padStart(2, "0")}</span>
@@ -200,5 +198,15 @@ export async function initHome(): Promise<void> {
     // keep static HTML fallbacks
   }
 
-  await Promise.all([renderEvents(), renderProducts(), renderAssociados()]);
+  const [events, products, ranking] = await Promise.all([
+    getEventos().catch(() => [] as EventItem[]),
+    getProdutos().catch(() => [] as Product[]),
+    getAssociados().catch(() => [] as RankEntry[]),
+  ]);
+
+  await Promise.all([
+    renderEvents(events),
+    renderProducts(products),
+    renderAssociados(ranking),
+  ]);
 }

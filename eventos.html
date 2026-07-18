@@ -59,43 +59,6 @@
       </section>
     </main>
     <footer class="site-footer"><div class="wrap footer-bottom" style="border:0;margin:0;padding-top:0"><span>© 2026 Atlética Patrimonial</span><a href="./index.html">Home</a></div></footer>
-    <script type="module" src="/src/ts/main.ts"></script>
-    <script type="module">
-      import { fetchJson } from "/src/ts/lib/fetch-data.ts";
-      import { formatDateBR } from "/src/ts/lib/format.ts";
-      const root = document.querySelector("[data-events-all]");
-      const { events } = await fetchJson("/data/events.json");
-      let filter = "todos";
-      const paint = () => {
-        const list = events.filter((e) => filter === "todos" || e.status === filter);
-        root.innerHTML = list.map((e) => `
-          <article class="card">
-            <a class="card__media" href="./evento.html?id=${encodeURIComponent(e.slug)}">
-              <img src="${e.imagem}" alt="" loading="lazy" />
-              <span class="card__badge">${e.tipo}</span>
-            </a>
-            <div class="card__body">
-              <span class="card__meta">${formatDateBR(e.data)} · ${e.hora}</span>
-              <h3 class="card__title">${e.titulo}</h3>
-              <p class="card__text">${e.local}</p>
-              <div class="card__foot">
-                <span class="muted">${e.status === "proximo" ? "Próximo" : "Realizado"}</span>
-                <a class="btn btn--sm btn--primary" href="./evento.html?id=${encodeURIComponent(e.slug)}">Abrir</a>
-              </div>
-            </div>
-          </article>`).join("");
-      };
-      paint();
-      document.querySelectorAll("[data-filter]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filter = btn.getAttribute("data-filter");
-          document.querySelectorAll("[data-filter]").forEach((b) => {
-            b.classList.toggle("btn--primary", b === btn);
-            b.classList.toggle("btn--ghost", b !== btn);
-          });
-          paint();
-        });
-      });
-    </script>
+    <script type="module" src="/src/ts/pages/eventos.ts"></script>
   </body>
 </html>
