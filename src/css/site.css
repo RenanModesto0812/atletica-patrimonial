@@ -1673,3 +1673,193 @@ body.nav-open {
     overflow: auto;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOBILE — layout reto (sem rotação, skew ou clip torto)
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 899px) {
+  /* Hero: imagem reta e bem enquadrada */
+  .hero {
+    min-height: min(88vh, 42rem);
+  }
+
+  .hero__bg img {
+    object-fit: cover;
+    object-position: center 20%;
+    transform: none;
+    filter: contrast(1.05) saturate(1.05);
+  }
+
+  .hero__giant {
+    display: none; /* texto gigante rotacionado some no celular */
+  }
+
+  .hero__content {
+    padding-top: calc(var(--header-h) + 1.25rem);
+    padding-bottom: 2.5rem;
+    gap: 0.85rem;
+  }
+
+  .hero__logo-wrap {
+    transform: none;
+  }
+
+  .hero__logo,
+  .hero__logo.is-awake {
+    transform: none !important;
+    animation: none;
+  }
+
+  .hero__title {
+    font-size: clamp(2.8rem, 14vw, 4rem);
+    max-width: 10ch;
+  }
+
+  .hero__tagline {
+    max-width: 22ch;
+  }
+
+  .hero__text {
+    max-width: 36ch;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    max-width: none;
+  }
+
+  .hero__stat {
+    min-width: 0;
+    padding: 0.65rem 0.5rem;
+    text-align: center;
+  }
+
+  .hero__stat strong {
+    font-size: 1.35rem;
+  }
+
+  .hero__stat span {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Ticker reto */
+  .ticker {
+    transform: none;
+    margin-block: 0;
+  }
+
+  /* Seções sem “corte” diagonal (era isso que deixava torto) */
+  .about-strip,
+  .section--loja,
+  .section--galeria,
+  .cta-band {
+    clip-path: none !important;
+  }
+
+  /* Selo / brasão do dragão — SEMPRE reto no mobile */
+  .about-strip__seal {
+    transform: none !important;
+    width: min(70%, 14rem);
+  }
+
+  .about-strip__seal:hover {
+    transform: none !important;
+  }
+
+  .about-strip__seal img {
+    object-fit: cover;
+    transform: none !important;
+  }
+
+  /* Cards retos */
+  .card {
+    clip-path: none;
+    border-radius: 0;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .grid-cards--lookbook .card:nth-child(even),
+  .grid-cards--lookbook .card:nth-child(odd),
+  .event-rail .card:first-child,
+  .event-rail .card:nth-child(2),
+  .event-rail .card:nth-child(3) {
+    transform: none !important;
+  }
+
+  .value {
+    clip-path: none;
+  }
+
+  .btn,
+  .cart-btn,
+  .auth-btn,
+  .nav-toggle {
+    clip-path: none;
+  }
+
+  /* Header: botões não estouram */
+  .header-actions {
+    gap: 0.35rem;
+  }
+
+  .auth-btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.85rem;
+  }
+
+  .cart-btn {
+    min-width: 2.4rem;
+    height: 2.4rem;
+    padding-inline: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .brand__sub {
+    display: none;
+  }
+
+  .brand__name {
+    font-size: 1.05rem;
+  }
+
+  .brand img {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  /* Galeria uniforme no mobile */
+  .gal-item:nth-child(odd) {
+    grid-row: span 1 !important;
+  }
+
+  .member__photo {
+    transform: none !important;
+  }
+
+  .member:hover .member__photo {
+    transform: none !important;
+  }
+
+  /* Footer / painéis */
+  .cart-panel,
+  .rank-details,
+  .quote-card {
+    clip-path: none;
+  }
+}
+
