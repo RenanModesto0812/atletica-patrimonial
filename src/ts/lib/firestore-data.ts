@@ -121,19 +121,36 @@ export async function getEventoById(id: string): Promise<EventItem | null> {
  * se reordena sozinho sem atualizar N documentos.
  */
 export async function getAssociados(): Promise<RankEntry[]> {
-  const snap = await getDocs(query(collection(db, COL_ASSOCIADOS), orderBy("pontos", "desc")));
-  return snap.docs.map((d, i) => mapAssociado(d.data(), i + 1));
+  // Preferir orderBy; se o índice/campo falhar, ordena no client
+  try {
+    const snap = await getDocs(query(collection(db, COL_ASSOCIADOS), orderBy("pontos", "desc")));
+    return snap.docs.map((d, i) => mapAssociado(d.data(), i + 1));
+  } catch {
+    const snap = await getDocs(collection(db, COL_ASSOCIADOS));
+    return snap.docs
+      .map((d) => mapAssociado(d.data(), 0))
+      .sort((a, b) => b.pontos - a.pontos)
+      .map((row, i) => ({ ...row, posicao: i + 1 }));
+  }
 }
 
 /** Lista bruta com id do documento (uso no admin). */
 export async function getAssociadosComId(): Promise<
   Array<RankEntry & { id: string }>
 > {
-  const snap = await getDocs(query(collection(db, COL_ASSOCIADOS), orderBy("pontos", "desc")));
-  return snap.docs.map((d, i) => ({
-    id: d.id,
-    ...mapAssociado(d.data(), i + 1),
-  }));
+  try {
+    const snap = await getDocs(query(collection(db, COL_ASSOCIADOS), orderBy("pontos", "desc")));
+    return snap.docs.map((d, i) => ({
+      id: d.id,
+      ...mapAssociado(d.data(), i + 1),
+    }));
+  } catch {
+    const snap = await getDocs(collection(db, COL_ASSOCIADOS));
+    return snap.docs
+      .map((d) => ({ id: d.id, ...mapAssociado(d.data(), 0) }))
+      .sort((a, b) => b.pontos - a.pontos)
+      .map((row, i) => ({ ...row, posicao: i + 1 }));
+  }
 }
 
 /* ── Escritas (admin autenticado; Security Rules reforçam) ─────────────── */

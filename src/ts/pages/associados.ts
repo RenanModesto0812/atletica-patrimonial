@@ -1,5 +1,5 @@
 import { initNav } from "../lib/nav";
-import { getAssociados } from "../lib/firestore-data";
+import { loadAssociados } from "../lib/data-loaders";
 import { fetchJson } from "../lib/fetch-data";
 import type { Testimonial } from "../types";
 
@@ -29,7 +29,7 @@ async function boot(): Promise<void> {
     }
     if (regrasEl) regrasEl.textContent = meta.regrasResumo;
 
-    const ranking = await getAssociados();
+    const ranking = await loadAssociados();
     if (rankRoot) {
       if (ranking.length === 0) {
         rankRoot.innerHTML = `<p class="muted">Ranking ainda sem associados cadastrados.</p>`;

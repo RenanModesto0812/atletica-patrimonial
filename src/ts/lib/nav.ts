@@ -1,8 +1,12 @@
 import { initAuthChrome } from "./auth-chrome";
 
 export function initNav(): void {
-  // Login visível em todas as páginas que usam o header
-  initAuthChrome();
+  // Login visível — nunca derruba o restante do site se o Auth falhar
+  try {
+    initAuthChrome();
+  } catch (err) {
+    console.error("[nav] auth chrome", err);
+  }
 
   const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
   const nav = document.querySelector<HTMLElement>("[data-nav]");

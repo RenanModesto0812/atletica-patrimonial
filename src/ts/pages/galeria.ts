@@ -1,5 +1,5 @@
 import { initNav } from "../lib/nav";
-import { getEventos } from "../lib/firestore-data";
+import { loadEventos } from "../lib/data-loaders";
 
 initNav();
 
@@ -27,7 +27,7 @@ function close(): void {
 async function boot(): Promise<void> {
   if (!gal) return;
   try {
-    const events = await getEventos();
+    const events = await loadEventos();
     const imgs: GalItem[] = [
       { src: "/img/logo.jpeg", alt: "Brasão circular da Atlética Patrimonial" },
       { src: "/img/banner.png", alt: "Banner oficial PATRIMONIAL UFMT com dragão" },

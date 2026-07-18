@@ -1,5 +1,5 @@
 import { initNav } from "../lib/nav";
-import { getProdutoBySlug } from "../lib/firestore-data";
+import { loadProdutos } from "../lib/data-loaders";
 import { formatBRL } from "../lib/format";
 import { addToCart } from "../lib/cart";
 
@@ -16,7 +16,8 @@ async function boot(): Promise<void> {
   }
 
   try {
-    const p = await getProdutoBySlug(id);
+    const products = await loadProdutos();
+    const p = products.find((x) => x.slug === id || x.id === id) ?? null;
     if (!p) {
       root.innerHTML = `<p class="state-msg">Produto não encontrado. <a href="./loja.html">Voltar à loja</a></p>`;
       return;

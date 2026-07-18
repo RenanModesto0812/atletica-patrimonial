@@ -155,16 +155,22 @@ export function initAuthChrome(): void {
   const actions = document.querySelector(".header-actions");
   if (!actions) return;
 
+  // Prefere o botão estático do HTML; senão cria slot dinâmico
   let slot = actions.querySelector<HTMLElement>("[data-auth-slot]");
+  const staticBtn = actions.querySelector<HTMLElement>("[data-auth-static]");
   if (!slot) {
     slot = document.createElement("div");
     slot.setAttribute("data-auth-slot", "");
-    const toggle = actions.querySelector(".nav-toggle");
-    if (toggle) actions.insertBefore(slot, toggle);
-    else actions.appendChild(slot);
+    if (staticBtn) {
+      staticBtn.replaceWith(slot);
+    } else {
+      const toggle = actions.querySelector(".nav-toggle");
+      if (toggle) actions.insertBefore(slot, toggle);
+      else actions.appendChild(slot);
+    }
   }
 
-  // Também coloca link no menu lateral, se existir
+  // Link no menu se ainda não existir
   const navList = document.querySelector(".nav__list");
   if (navList && !navList.querySelector("[data-auth-nav-link]")) {
     const li = document.createElement("li");
@@ -174,23 +180,31 @@ export function initAuthChrome(): void {
     else navList.appendChild(li);
   }
 
-  onUserChanged((user) => {
-    if (!slot) return;
-    if (user) {
-      const label = user.displayName || user.email || "Conta";
-      paintLoggedIn(slot, label);
-      const navLink = document.querySelector<HTMLAnchorElement>("[data-auth-nav-link]");
-      if (navLink) {
-        navLink.textContent = "Minha conta";
-        navLink.href = "./conta.html";
+  // Estado inicial: login (mesmo sem Firebase)
+  paintLoggedOut(slot);
+
+  try {
+    onUserChanged((user) => {
+      if (!slot) return;
+      if (user) {
+        const label = user.displayName || user.email || "Conta";
+        paintLoggedIn(slot, label);
+        const navLink = document.querySelector<HTMLAnchorElement>("[data-auth-nav-link]");
+        if (navLink) {
+          navLink.textContent = "Minha conta";
+          navLink.href = "./conta.html";
+        }
+      } else {
+        paintLoggedOut(slot);
+        const navLink = document.querySelector<HTMLAnchorElement>("[data-auth-nav-link]");
+        if (navLink) {
+          navLink.textContent = "Entrar / Cadastrar";
+          navLink.href = contaUrl(nextForLogin());
+        }
       }
-    } else {
-      paintLoggedOut(slot);
-      const navLink = document.querySelector<HTMLAnchorElement>("[data-auth-nav-link]");
-      if (navLink) {
-        navLink.textContent = "Entrar / Cadastrar";
-        navLink.href = contaUrl(nextForLogin());
-      }
-    }
-  });
+    });
+  } catch (err) {
+    console.error("[auth-chrome] onAuthStateChanged", err);
+    paintLoggedOut(slot);
+  }
 }

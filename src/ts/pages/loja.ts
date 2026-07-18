@@ -1,7 +1,7 @@
 import QRCode from "qrcode";
 import { initNav } from "../lib/nav";
 import { fetchJson } from "../lib/fetch-data";
-import { getProdutos } from "../lib/firestore-data";
+import { loadProdutos } from "../lib/data-loaders";
 import { formatBRL } from "../lib/format";
 import { bindCheckoutGate, refreshCheckoutGate } from "../lib/checkout-gate";
 import { getCurrentUser } from "../lib/auth-user";
@@ -248,14 +248,27 @@ async function onCheckout(e: Event): Promise<void> {
 async function boot(): Promise<void> {
   try {
     config = await fetchJson<SiteConfig>("/data/site-config.json");
-    products = await getProdutos();
+  } catch (err) {
+    console.error(err);
+  }
+
+  try {
+    products = await loadProdutos();
     paintFilters();
     paintStore();
-    paintCart();
-    checkoutForm?.addEventListener("submit", (ev) => {
-      void onCheckout(ev);
-    });
+  } catch (err) {
+    console.error(err);
+    if (storeRoot) {
+      storeRoot.innerHTML = `<p class="state-msg">Não foi possível carregar o catálogo.</p>`;
+    }
+  }
 
+  paintCart();
+  checkoutForm?.addEventListener("submit", (ev) => {
+    void onCheckout(ev);
+  });
+
+  try {
     bindCheckoutGate({
       onAuthChange: (user) => {
         userLoggedIn = user != null;
@@ -264,9 +277,6 @@ async function boot(): Promise<void> {
     });
   } catch (err) {
     console.error(err);
-    if (storeRoot) {
-      storeRoot.innerHTML = `<p class="state-msg">Não foi possível carregar o catálogo.</p>`;
-    }
   }
 }
 

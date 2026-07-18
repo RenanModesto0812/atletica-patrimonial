@@ -5,7 +5,7 @@
 import { initNav } from "../lib/nav";
 import { initEmbers } from "../lib/embers";
 import { fetchJson } from "../lib/fetch-data";
-import { getAssociados, getEventos, getProdutos } from "../lib/firestore-data";
+import { loadAssociados, loadEventos, loadProdutos } from "../lib/data-loaders";
 import { formatBRL, formatDateBR } from "../lib/format";
 import { bindCheckoutGate, refreshCheckoutGate } from "../lib/checkout-gate";
 import { getCurrentUser } from "../lib/auth-user";
@@ -113,10 +113,18 @@ function renderAbout(config: SiteConfig): void {
 function renderEvents(events: EventItem[]): void {
   const root = document.querySelector("[data-events]");
   if (!root) return;
+  if (!events.length) {
+    root.innerHTML = `<p class="state-msg">Nenhum evento no momento. Volte em breve.</p>`;
+    return;
+  }
   let filter = "todos";
 
   const paint = (): void => {
     const list = events.filter((e) => filter === "todos" || e.status === filter);
+    if (!list.length) {
+      root.innerHTML = `<p class="state-msg">Nenhum evento neste filtro.</p>`;
+      return;
+    }
     root.innerHTML = list
       .map(
         (e) => `
@@ -156,6 +164,10 @@ function renderEvents(events: EventItem[]): void {
 function renderStore(products: Product[]): void {
   const root = document.querySelector("[data-store]");
   if (!root) return;
+  if (!products.length) {
+    root.innerHTML = `<p class="state-msg">Catálogo temporariamente indisponível. Tente de novo em instantes.</p>`;
+    return;
+  }
   let category = "todos";
   const filters = document.querySelector("[data-cat-filters]");
   const cats = ["todos", ...new Set(products.map((p) => p.categoria))];
@@ -289,6 +301,10 @@ function renderTestimonials(list: Testimonial[]): void {
 function renderStaff(staff: StaffRow[]): void {
   const root = document.querySelector("[data-staff]");
   if (!root) return;
+  if (!staff.length) {
+    root.innerHTML = `<p class="state-msg">Gestão em atualização.</p>`;
+    return;
+  }
 
   const order = [
     "Presidência",
@@ -483,47 +499,73 @@ function initCheckout(config: SiteConfig): void {
 }
 
 async function boot(): Promise<void> {
-  initNav();
+  try {
+    initNav();
+  } catch (err) {
+    console.error("[boot] nav/auth chrome", err);
+  }
 
   const logo = document.querySelector("[data-dragon-awake]");
   if (logo) requestAnimationFrame(() => logo.classList.add("is-awake"));
 
   const canvas = document.querySelector<HTMLCanvasElement>("[data-embers]");
-  if (canvas) initEmbers(canvas);
+  if (canvas) {
+    try {
+      initEmbers(canvas);
+    } catch {
+      /* ignore */
+    }
+  }
 
   paintCart();
 
-  try {
-    const [config, products, events, ranking, testimonialsData, staffData, rankingMeta] =
-      await Promise.all([
-        fetchJson<SiteConfig>("/data/site-config.json"),
-        getProdutos(),
-        getEventos(),
-        getAssociados(),
-        fetchJson<{ testimonials: Testimonial[] }>("/data/testimonials.json"),
-        fetchJson<{ staff: StaffRow[] }>("/data/staff.json"),
-        fetchJson<{
-          temporada: string;
-          atualizadoEm: string;
-          regrasResumo: string;
-        }>("/data/ranking.json").catch(() => ({
-          temporada: "2026.1",
-          atualizadoEm: new Date().toISOString().slice(0, 10),
-          regrasResumo:
-            "Pontos por presença em treino, jogo, evento social e compra na loja oficial.",
-        })),
-      ]);
+  // Cada fonte de dados é independente — falha de uma não zera o site inteiro
+  const configP = fetchJson<SiteConfig>("/data/site-config.json").catch(() => null);
+  const productsP = loadProdutos();
+  const eventsP = loadEventos();
+  const rankingP = loadAssociados();
+  const testimonialsP = fetchJson<{ testimonials: Testimonial[] }>(
+    "/data/testimonials.json",
+  ).catch(() => ({ testimonials: [] as Testimonial[] }));
+  const staffP = fetchJson<{ staff: StaffRow[] }>("/data/staff.json").catch(() => ({
+    staff: [] as StaffRow[],
+  }));
+  const rankingMetaP = fetchJson<{
+    temporada: string;
+    atualizadoEm: string;
+    regrasResumo: string;
+  }>("/data/ranking.json").catch(() => ({
+    temporada: "2026.1",
+    atualizadoEm: new Date().toISOString().slice(0, 10),
+    regrasResumo:
+      "Pontos por presença em treino, jogo, evento social e compra na loja oficial.",
+  }));
 
+  const [config, products, events, ranking, testimonialsData, staffData, rankingMeta] =
+    await Promise.all([
+      configP,
+      productsP,
+      eventsP,
+      rankingP,
+      testimonialsP,
+      staffP,
+      rankingMetaP,
+    ]);
+
+  if (config) {
     renderAbout(config);
-    renderEvents(events);
-    renderStore(products);
-    renderRanking(ranking, rankingMeta);
-    renderTestimonials(testimonialsData.testimonials);
-    renderStaff(staffData.staff);
-    renderGallery(events);
     initContact(config);
     initCheckout(config);
+  }
 
+  renderEvents(events);
+  renderStore(products);
+  renderRanking(ranking, rankingMeta);
+  renderTestimonials(testimonialsData.testimonials);
+  renderStaff(staffData.staff);
+  renderGallery(events);
+
+  try {
     bindCheckoutGate({
       onAuthChange: (user) => {
         userLoggedIn = user != null;
@@ -531,7 +573,7 @@ async function boot(): Promise<void> {
       },
     });
   } catch (err) {
-    console.error(err);
+    console.error("[boot] checkout gate", err);
   }
 }
 

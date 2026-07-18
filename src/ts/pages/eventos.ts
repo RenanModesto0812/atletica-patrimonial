@@ -1,5 +1,5 @@
 import { initNav } from "../lib/nav";
-import { getEventos } from "../lib/firestore-data";
+import { loadEventos } from "../lib/data-loaders";
 import { formatDateBR } from "../lib/format";
 import type { EventItem } from "../types";
 
@@ -41,7 +41,7 @@ function paint(): void {
 async function boot(): Promise<void> {
   if (!root) return;
   try {
-    events = await getEventos();
+    events = await loadEventos();
     paint();
     document.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {

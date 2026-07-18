@@ -1121,6 +1121,69 @@ ol {
   max-width: 28rem;
 }
 
+/* Garante que [hidden] vença display:grid de .form-stack */
+[hidden],
+.form-stack[hidden],
+[data-checkout][hidden],
+[data-checkout-result][hidden],
+[data-checkout-gate][hidden] {
+  display: none !important;
+}
+
+/* Botão de login estático (antes do JS hidratar) */
+.auth-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: auto;
+  min-height: 2.55rem;
+  padding: 0.45rem 0.9rem;
+  font-family: var(--fonte-impacto);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--branco-osso);
+  background: var(--vermelho-dragao);
+  border: 2px solid var(--vermelho-brasa);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--vermelho-brasa) 45%, transparent);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.auth-btn:hover {
+  background: var(--vermelho-brasa);
+  color: var(--branco-osso);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--vermelho-brasa) 60%, transparent);
+}
+
+.auth-btn span.auth-btn__label-short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .auth-btn span.auth-btn__label-full {
+    display: none;
+  }
+  .auth-btn span.auth-btn__label-short {
+    display: inline;
+  }
+}
+
+/* Dividers diagonais mais suaves (menos “linha vermelha estranha”) */
+.slash {
+  height: 2rem;
+  opacity: 0.55;
+}
+
+.slash::before {
+  opacity: 0.45;
+  height: 2px;
+}
+
 /* ── Ranking ────────────────────────────────────────────────────────────── */
 .associados-destaque {
   background:

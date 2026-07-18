@@ -1,5 +1,5 @@
 import { initNav } from "../lib/nav";
-import { getEventoBySlug } from "../lib/firestore-data";
+import { loadEventos } from "../lib/data-loaders";
 import { formatDateBR } from "../lib/format";
 
 initNav();
@@ -16,7 +16,8 @@ async function boot(): Promise<void> {
   }
 
   try {
-    const e = await getEventoBySlug(id);
+    const events = await loadEventos();
+    const e = events.find((x) => x.slug === id || x.id === id) ?? null;
     if (!e) {
       hero.innerHTML = `<p class="state-msg">Evento não encontrado. <a href="./eventos.html">Voltar</a></p>`;
       return;
