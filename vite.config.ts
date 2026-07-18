@@ -16,6 +16,7 @@ const pages = [
   "sobre",
   "contato",
   "admin",
+  "conta",
 ] as const;
 
 export default defineConfig({

@@ -7,6 +7,8 @@ import { initEmbers } from "../lib/embers";
 import { fetchJson } from "../lib/fetch-data";
 import { getAssociados, getEventos, getProdutos } from "../lib/firestore-data";
 import { formatBRL, formatDateBR } from "../lib/format";
+import { bindCheckoutGate, refreshCheckoutGate } from "../lib/checkout-gate";
+import { getCurrentUser } from "../lib/auth-user";
 import {
   addToCart,
   cartCount,
@@ -44,6 +46,8 @@ function refreshCartBadge(): void {
   el.textContent = String(n);
 }
 
+let userLoggedIn = false;
+
 function paintCart(): void {
   const root = document.querySelector("[data-cart-lines]");
   const totalEl = document.querySelector("[data-cart-total]");
@@ -51,7 +55,8 @@ function paintCart(): void {
   const lines = loadCart();
   refreshCartBadge();
   if (totalEl) totalEl.textContent = formatBRL(cartTotal(lines));
-  if (form) form.hidden = lines.length === 0;
+  if (form) form.hidden = lines.length === 0 || !userLoggedIn;
+  refreshCheckoutGate();
   if (!root) return;
   if (!lines.length) {
     root.innerHTML = `<p class="muted">Carrinho vazio. Escolha um produto acima.</p>`;
@@ -422,6 +427,11 @@ function initCheckout(config: SiteConfig): void {
   const result = document.querySelector<HTMLElement>("[data-checkout-result]");
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!getCurrentUser()) {
+      alert("Faça login ou cadastre-se para finalizar a compra.");
+      location.href = "./conta.html?next=" + encodeURIComponent("./index.html#carrinho");
+      return;
+    }
     const fd = new FormData(form);
     const nome = String(fd.get("nome") || "").trim();
     const tel = String(fd.get("tel") || "").trim();
@@ -513,6 +523,13 @@ async function boot(): Promise<void> {
     renderGallery(events);
     initContact(config);
     initCheckout(config);
+
+    bindCheckoutGate({
+      onAuthChange: (user) => {
+        userLoggedIn = user != null;
+        paintCart();
+      },
+    });
   } catch (err) {
     console.error(err);
   }

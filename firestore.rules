@@ -31,5 +31,19 @@ service cloud.firestore {
       allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
       allow write: if false; // criação de admins só pelo Console / Admin SDK
     }
+
+    // Compradores do site — cada um lê/escreve só o próprio perfil
+    match /usuarios/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['uid', 'nome', 'email', 'telefone', 'criadoEm'])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email;
+      allow update: if isSignedIn()
+        && request.auth.uid == uid
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid', 'email', 'criadoEm']));
+      allow delete: if false;
+    }
   }
 }

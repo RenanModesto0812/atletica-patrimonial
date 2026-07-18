@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entrar / Cadastrar · Atlética Patrimonial</title>
+    <link rel="icon" href="/img/logo.jpeg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/css/main.css" />
+    <style>
+      .conta-wrap {
+        max-width: 28rem;
+        margin-inline: auto;
+      }
+      .conta-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+      }
+      .conta-card {
+        padding: 1.5rem;
+        background: var(--chumbo);
+        border: 1px solid var(--borda);
+      }
+      .conta-card h2 {
+        font-family: var(--fonte-impacto);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 1.5rem;
+        margin: 0 0 1rem;
+      }
+      .conta-msg {
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+        color: var(--texto-suave);
+      }
+      .conta-msg.is-error {
+        color: var(--vermelho-brasa);
+      }
+      .conta-msg.is-ok {
+        color: var(--cor-sucesso, #3d8b5c);
+      }
+      .conta-profile {
+        display: grid;
+        gap: 0.75rem;
+      }
+      .conta-profile p {
+        margin: 0;
+        color: var(--texto-suave);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html">
+          <img src="/img/logo.jpeg" alt="" width="46" height="46" />
+          <span class="brand__text">
+            <span class="brand__name">Patrimonial</span>
+            <span class="brand__sub">Contábeis · UFMT</span>
+          </span>
+        </a>
+        <div class="header-actions">
+          <a class="cart-btn" href="./loja.html#carrinho">Loja</a>
+          <button
+            class="nav-toggle"
+            type="button"
+            data-nav-toggle
+            aria-expanded="false"
+            aria-controls="menu-principal"
+            aria-label="Abrir menu"
+          >
+            <span class="nav-toggle__bars"></span>
+          </button>
+        </div>
+        <nav class="nav" id="menu-principal" data-nav aria-label="Principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="./index.html">Home</a></li>
+            <li><a class="nav__link" href="./loja.html">Loja</a></li>
+            <li><a class="nav__link" href="./conta.html" aria-current="page">Entrar</a></li>
+            <li><a class="btn btn--primary btn--sm nav__cta" href="./loja.html">Vestir o dragão</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <header class="page-hero">
+        <div class="wrap">
+          <p class="section__eyebrow">Conta do comprador</p>
+          <h1>Entrar ou cadastrar</h1>
+          <p>
+            Cadastro simples e grátis. Para finalizar uma compra na loja (WhatsApp + Pix) é
+            necessário ter conta.
+          </p>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="wrap conta-wrap">
+          <!-- Já logado -->
+          <div class="conta-card" data-conta-logged hidden>
+            <h2>Você está dentro</h2>
+            <div class="conta-profile" data-conta-profile></div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem">
+              <a class="btn btn--primary" href="./loja.html#carrinho">Ir para a loja</a>
+              <button type="button" class="btn btn--ghost" data-conta-logout>Sair</button>
+            </div>
+          </div>
+
+          <!-- Forms login / cadastro -->
+          <div data-conta-forms>
+            <div class="conta-tabs" role="tablist">
+              <button type="button" class="btn btn--sm btn--primary" data-tab="login" role="tab">
+                Entrar
+              </button>
+              <button type="button" class="btn btn--sm btn--ghost" data-tab="cadastro" role="tab">
+                Cadastrar
+              </button>
+            </div>
+
+            <div class="conta-card" data-panel="login" role="tabpanel">
+              <h2>Entrar</h2>
+              <form data-login-form style="display: grid; gap: 1rem">
+                <div class="campo">
+                  <label class="campo__label" for="login-email">E-mail</label>
+                  <input
+                    class="campo__controle"
+                    id="login-email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="username"
+                  />
+                </div>
+                <div class="campo">
+                  <label class="campo__label" for="login-senha">Senha</label>
+                  <input
+                    class="campo__controle"
+                    id="login-senha"
+                    name="password"
+                    type="password"
+                    required
+                    minlength="6"
+                    autocomplete="current-password"
+                  />
+                </div>
+                <button class="btn btn--primary" type="submit">Entrar</button>
+                <p class="conta-msg" data-login-msg hidden></p>
+              </form>
+            </div>
+
+            <div class="conta-card" data-panel="cadastro" role="tabpanel" hidden>
+              <h2>Criar conta</h2>
+              <p class="muted" style="margin: 0 0 1rem; font-size: 0.95rem">
+                Nome, e-mail, WhatsApp e senha — só o essencial para o pedido.
+              </p>
+              <form data-register-form style="display: grid; gap: 1rem">
+                <div class="campo">
+                  <label class="campo__label" for="reg-nome">Nome completo</label>
+                  <input
+                    class="campo__controle"
+                    id="reg-nome"
+                    name="nome"
+                    required
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="campo">
+                  <label class="campo__label" for="reg-email">E-mail</label>
+                  <input
+                    class="campo__controle"
+                    id="reg-email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                  />
+                </div>
+                <div class="campo">
+                  <label class="campo__label" for="reg-tel">WhatsApp</label>
+                  <input
+                    class="campo__controle"
+                    id="reg-tel"
+                    name="telefone"
+                    type="tel"
+                    required
+                    autocomplete="tel"
+                    placeholder="(65) 99999-9999"
+                  />
+                </div>
+                <div class="campo">
+                  <label class="campo__label" for="reg-senha">Senha</label>
+                  <input
+                    class="campo__controle"
+                    id="reg-senha"
+                    name="password"
+                    type="password"
+                    required
+                    minlength="6"
+                    autocomplete="new-password"
+                  />
+                  <p class="campo__hint">Mínimo 6 caracteres.</p>
+                </div>
+                <button class="btn btn--primary" type="submit">Criar conta e continuar</button>
+                <p class="conta-msg" data-register-msg hidden></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-bottom" style="border: 0; margin: 0; padding-top: 0">
+        <span>© 2026 Atlética Patrimonial</span>
+        <a href="./index.html">Home</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/ts/pages/conta.ts"></script>
+  </body>
+</html>

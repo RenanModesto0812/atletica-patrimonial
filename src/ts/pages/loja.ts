@@ -3,6 +3,8 @@ import { initNav } from "../lib/nav";
 import { fetchJson } from "../lib/fetch-data";
 import { getProdutos } from "../lib/firestore-data";
 import { formatBRL } from "../lib/format";
+import { bindCheckoutGate, refreshCheckoutGate } from "../lib/checkout-gate";
+import { getCurrentUser } from "../lib/auth-user";
 import {
   addToCart,
   cartCount,
@@ -27,6 +29,7 @@ const catFilters = document.querySelector("[data-cat-filters]");
 let products: Product[] = [];
 let category = "todos";
 let config: SiteConfig | null = null;
+let userLoggedIn = false;
 
 function refreshCount(): void {
   const n = cartCount(loadCart());
@@ -43,7 +46,9 @@ function paintCart(): void {
   const lines = loadCart();
   refreshCount();
   if (cartTotalEl) cartTotalEl.textContent = formatBRL(cartTotal(lines));
-  if (checkoutForm) checkoutForm.hidden = lines.length === 0;
+  // Checkout só aparece se houver itens E comprador logado
+  if (checkoutForm) checkoutForm.hidden = lines.length === 0 || !userLoggedIn;
+  refreshCheckoutGate();
   if (!cartLinesRoot) return;
 
   if (lines.length === 0) {
@@ -181,6 +186,11 @@ function buildWhatsAppMessage(nome: string, tel: string, lines: CartLine[]): str
 async function onCheckout(e: Event): Promise<void> {
   e.preventDefault();
   if (!checkoutForm || !checkoutResult || !config) return;
+  if (!getCurrentUser()) {
+    alert("Faça login ou cadastre-se para finalizar a compra.");
+    location.href = "./conta.html?next=" + encodeURIComponent("./loja.html#carrinho");
+    return;
+  }
   const fd = new FormData(checkoutForm);
   const nome = String(fd.get("nome") ?? "").trim();
   const tel = String(fd.get("tel") ?? "").trim();
@@ -244,6 +254,13 @@ async function boot(): Promise<void> {
     paintCart();
     checkoutForm?.addEventListener("submit", (ev) => {
       void onCheckout(ev);
+    });
+
+    bindCheckoutGate({
+      onAuthChange: (user) => {
+        userLoggedIn = user != null;
+        paintCart();
+      },
     });
   } catch (err) {
     console.error(err);
