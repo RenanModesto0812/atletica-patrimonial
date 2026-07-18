@@ -170,15 +170,10 @@ export function initAuthChrome(): void {
     }
   }
 
-  // Link no menu se ainda não existir
-  const navList = document.querySelector(".nav__list");
-  if (navList && !navList.querySelector("[data-auth-nav-link]")) {
-    const li = document.createElement("li");
-    li.innerHTML = `<a class="nav__link" href="./conta.html" data-auth-nav-link>Entrar / Cadastrar</a>`;
-    const cta = navList.querySelector(".nav__cta")?.closest("li");
-    if (cta) navList.insertBefore(li, cta);
-    else navList.appendChild(li);
-  }
+  // Remove duplicata do menu (só o botão vermelho do header)
+  document.querySelectorAll("[data-auth-nav-link]").forEach((el) => {
+    el.closest("li")?.remove();
+  });
 
   // Estado inicial: login (mesmo sem Firebase)
   paintLoggedOut(slot);
@@ -189,18 +184,8 @@ export function initAuthChrome(): void {
       if (user) {
         const label = user.displayName || user.email || "Conta";
         paintLoggedIn(slot, label);
-        const navLink = document.querySelector<HTMLAnchorElement>("[data-auth-nav-link]");
-        if (navLink) {
-          navLink.textContent = "Minha conta";
-          navLink.href = "./conta.html";
-        }
       } else {
         paintLoggedOut(slot);
-        const navLink = document.querySelector<HTMLAnchorElement>("[data-auth-nav-link]");
-        if (navLink) {
-          navLink.textContent = "Entrar / Cadastrar";
-          navLink.href = contaUrl(nextForLogin());
-        }
       }
     });
   } catch (err) {

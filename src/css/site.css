@@ -199,25 +199,9 @@ ol {
   font-size: 1.05rem;
 }
 
-/* Diagonal slash divider */
+/* Rasgos diagonais desativados (eram poluição visual) */
 .slash {
-  position: relative;
-  height: 3.5rem;
-  margin: 0;
-  border: 0;
-  background: transparent;
-  overflow: hidden;
-}
-
-.slash::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, var(--vermelho-dragao), var(--vermelho-brasa), transparent);
-  transform: skewY(var(--skew));
-  opacity: 0.85;
-  height: 4px;
-  top: 50%;
+  display: none !important;
 }
 
 /* ── Buttons — cut corner (garra) ───────────────────────────────────────── */
@@ -1173,16 +1157,7 @@ ol {
   }
 }
 
-/* Dividers diagonais mais suaves (menos “linha vermelha estranha”) */
-.slash {
-  height: 2rem;
-  opacity: 0.55;
-}
 
-.slash::before {
-  opacity: 0.45;
-  height: 2px;
-}
 
 /* ── Ranking ────────────────────────────────────────────────────────────── */
 .associados-destaque {
